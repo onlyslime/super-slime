@@ -1,0 +1,96 @@
+{
+  "fd": {
+    "version": "10.5.2",
+    "repository": "sharkdp/fd",
+    "tag": "v10.5.2",
+    "assetId": 719974267,
+    "archive": "fd-v10.5.2-x86_64-pc-windows-msvc.zip",
+    "bytes": 1564536,
+    "sha256": "7edac75ef96b7e9a01ebb251a21ee86ea365a09adcfb865f1ec3346a906153b6",
+    "license": "MIT OR Apache-2.0",
+    "release": "https://github.com/sharkdp/fd/releases/tag/v10.5.2",
+    "url": "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-pc-windows-msvc.zip",
+    "checksumSource": "https://github.com/sharkdp/fd/releases/expanded_assets/v10.5.2",
+    "platform": "win32-x64",
+    "format": "zip",
+    "entries": {
+      "fd": "fd-v10.5.2-x86_64-pc-windows-msvc/fd.exe"
+    },
+    "notices": [
+      "fd-v10.5.2-x86_64-pc-windows-msvc/LICENSE-APACHE",
+      "fd-v10.5.2-x86_64-pc-windows-msvc/LICENSE-MIT"
+    ],
+    "licenseSource": "https://github.com/sharkdp/fd/blob/v10.5.2/Cargo.toml",
+    "verification": "Downloaded ZIP SHA-256, entry paths and CRC",
+    "checkedAt": "2026-12-27",
+    "entryBytes": {
+      "fd": 4163584
+    },
+    "entrySha256": {
+      "fd": "2fe8ed92c57e0d1b3a84b66cf69ec8fac15330d0012147a64b4be521bbddfa83"
+    }
+  },
+  "rg": {
+    "version": "16.0.0",
+    "repository": "BurntSushi/ripgrep",
+    "tag": "16.0.0",
+    "assetId": 780739355,
+    "archive": "ripgrep-16.0.0-x86_64-pc-windows-msvc.zip",
+    "bytes": 1782487,
+    "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931",
+    "license": "Unlicense OR MIT",
+    "release": "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip",
+    "checksumSource": "https://github.com/BurntSushi/ripgrep/releases/expanded_assets/16.0.0",
+    "platform": "win32-x64",
+    "format": "zip",
+    "entries": {
+      "rg": "ripgrep-16.0.0-x86_64-pc-windows-msvc/rg.exe"
+    },
+    "notices": [
+      "ripgrep-16.0.0-x86_64-pc-windows-msvc/COPYING",
+      "ripgrep-16.0.0-x86_64-pc-windows-msvc/LICENSE-MIT",
+      "ripgrep-16.0.0-x86_64-pc-windows-msvc/UNLICENSE"
+    ],
+    "licenseSource": "https://github.com/BurntSushi/ripgrep/blob/16.0.0/COPYING",
+    "verification": "Downloaded ZIP SHA-256, entry paths and CRC",
+    "checkedAt": "2026-12-27",
+    "entryBytes": {
+      "rg": 4074496
+    },
+    "entrySha256": {
+      "rg": "a140ac0ec5346e6aa59e13bdb09f001237632bafcede54c13b885e08efcecf64"
+    }
+  },
+  "ffmpeg": {
+    "version": "9.1",
+    "repository": "GyanD/codexffmpeg",
+    "tag": "9.1",
+    "assetId": 770807310,
+    "archive": "ffmpeg-9.1-essentials_build.7z",
+    "bytes": 36671021,
+    "sha256": "835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c",
+    "license": "GPLv3",
+    "release": "https://github.com/GyanD/codexffmpeg/releases/tag/9.1",
+    "url": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z",
+    "checksumSource": "https://github.com/GyanD/codexffmpeg/releases/expanded_assets/9.1",
+    "platform": "win32-x64",
+    "format": "7z",
+    "entries": {
+      "ffmpeg": "ffmpeg-9.1-essentials_build/bin/ffmpeg.exe",
+      "ffprobe": "ffmpeg-9.1-essentials_build/bin/ffprobe.exe"
+    },
+    "notices": [
+      "ffmpeg-9.1-essentials_build/LICENSE"
+    ],
+    "licenseSource": "https://www.gyan.dev/ffmpeg/builds/",
+    "verification": "GitHub release SHA-256, full Gyan archive and extracted Windows x64 members",
+    "checkedAt": "2026-12-27",
+    "upstream": "https://ffmpeg.org/download.html",
+    "variant": "Essentials",
+    "entryBytes": {
+      "ffmpeg": 110590976,
+      "ffprobe": 110374912
+    }
+  }
+}

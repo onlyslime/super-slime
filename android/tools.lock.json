@@ -1,0 +1,30 @@
+[
+  {
+    "file": "aapt2-windows.jar",
+    "version": "8.7.3-12006047",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.7.3-12006047/aapt2-8.7.3-12006047-windows.jar",
+    "size": 2053791,
+    "sha256": "9406af8e4742da01e4ce65773e23bda40ed5f599917b38cacc261c9ba0952331"
+  },
+  {
+    "file": "apksig.jar",
+    "version": "8.7.3",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/apksig/8.7.3/apksig-8.7.3.jar",
+    "size": 506969,
+    "sha256": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
+  },
+  {
+    "file": "r8.jar",
+    "version": "8.7.18",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.7.18/r8-8.7.18.jar",
+    "size": 17650417,
+    "sha256": "58366f77067207c39a17d469de7b05701d2877212a9c55201bcb0af43e59e903"
+  },
+  {
+    "file": "android-all.jar",
+    "version": "10-robolectric-5803371",
+    "url": "https://repo.maven.apache.org/maven2/org/robolectric/android-all/10-robolectric-5803371/android-all-10-robolectric-5803371.jar",
+    "size": 131412304,
+    "sha256": "a0ad701eedd47bdaefbac1c2cc80dd400c0adea3cccd8a3ad286f79da1ca294c"
+  }
+]

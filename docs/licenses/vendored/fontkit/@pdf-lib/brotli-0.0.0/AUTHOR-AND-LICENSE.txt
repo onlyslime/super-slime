@@ -1,0 +1,19 @@
+package/package.json
+{
+  "name": "@pdf-lib/brotli",
+  "version": "0.0.0",
+  "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+  "contributors": [
+    "Devon Govett <devongovett@gmail.com> (http://badassjs.com/)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hopding/brotli.js.git"
+  },
+  "license": "MIT"
+}
+
+package/README.md
+## License
+
+MIT

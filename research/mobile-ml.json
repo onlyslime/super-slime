@@ -1,0 +1,120 @@
+{
+  "collected_at": "2026-12-27T10:59:39Z",
+  "files": {
+    "ort-js": {
+      "bytes": 77024,
+      "prefix_sha256": "3b3a2db518b4cc98289c3e047db87bdb3178c73add22e2aa9cd981f6d91ded67",
+      "sha256": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.bundle.min.mjs"
+    },
+    "ort-wasm": {
+      "bytes": 14848852,
+      "prefix_sha256": "2306cabe57655099437944248b35236577ae16a2993d2b546930e2147d84f8fa",
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm"
+    },
+    "u2netp": {
+      "bytes": 4574861,
+      "prefix_sha256": "7db5561dece576da401350558ea94207318393d99117db57a996fc63e53f29ac",
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "url": "https://cdn.jsdelivr.net/npm/@rmbg/model-u2netp@0.0.1/u2netp.onnx"
+    },
+    "whisper-js": {
+      "bytes": 128967,
+      "prefix_sha256": "3f88b2e55bd00c4329f78c6c429a1c7345be886379becfdc1ec6cd078e523e89",
+      "sha256": "6c8c1b9ac89e65e6da97016672d74808c42b5592d5e67b922dd4460c20ecf349",
+      "url": "https://cdn.jsdelivr.net/npm/@fugood/node-whisper-wasm@1.2.0-rc.3/wasm/whisper-node.js"
+    },
+    "whisper-model": {
+      "bytes": 32152673,
+      "lfs": "https://huggingface.co/api/models/ggerganov/whisper.cpp/tree/5359861c739e955e79d9a303bcbc70fb988958b1",
+      "prefix_sha256": "1166ca79e7aca96d02e75b7c85aec2b7f62defd26e5f7d9bc4f584744ab3e2a8",
+      "redirect": "https://us.aws.cdn.hf.co/xet-bridge-us/641ab5d15d107c5c5f346372/3e8822ab7e529860cd1844c54901cab7615db4e74c414caf40131e17036794d3",
+      "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny-q5_1.bin"
+    },
+    "whisper-wasm": {
+      "bytes": 4732910,
+      "prefix_sha256": "2df5c2ca857fd4ca38b872a3e6b058fb5bfd8f285e7cb4eb57cd6417a3f2d4bd",
+      "sha256": "b59f45402049480b1ecc697cacb1ea1cdbe47022e0db74d5bdcd0b194e27ab72",
+      "url": "https://cdn.jsdelivr.net/npm/@fugood/node-whisper-wasm@1.2.0-rc.3/wasm/whisper-node.wasm"
+    }
+  },
+  "packages": {
+    "@fugood/node-whisper-wasm": {
+      "archive_bytes": 2593147,
+      "git_head": "b474a15d218825d2e8d5acecf5140680db760cab",
+      "integrity": "sha512-3r0MHhLCHDN/oQUD8bF883bV60b7Meu9xOikq8JHEwqRNqkJcKtDbw8UCULrGA35HqwSdsyP94wKzu1mEN5S4w==",
+      "license": "MIT",
+      "registry": "https://registry.npmjs.org/@fugood%2fnode-whisper-wasm/1.2.0-rc.3",
+      "source": "https://registry.npmjs.org/@fugood/node-whisper-wasm/-/node-whisper-wasm-1.2.0-rc.3.tgz",
+      "unpacked_bytes": 10080852,
+      "version": "1.2.0-rc.3"
+    },
+    "@rmbg/model-u2netp": {
+      "archive_bytes": 4238695,
+      "git_head": "18f53b32dc22c757f48f43bb7c42bbe3ea0bd198",
+      "integrity": "sha512-X/esC60di2GxORtpQs0r3scRNkW2HPy7icqd/4l+6kFKOSEXakn1pXCFledjGuTaxHBS0Q4aP1q/sxTCyf3q+A==",
+      "license": null,
+      "registry": "https://registry.npmjs.org/@rmbg%2fmodel-u2netp/0.0.1",
+      "source": "https://registry.npmjs.org/@rmbg/model-u2netp/-/model-u2netp-0.0.1.tgz",
+      "unpacked_bytes": 4575334,
+      "version": "0.0.1"
+    },
+    "onnxruntime-web": {
+      "archive_bytes": 34586352,
+      "git_head": null,
+      "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
+      "license": "MIT",
+      "map": {
+        "members": [
+          "../../common/lib/backend-impl.ts",
+          "../../common/lib/backend.ts",
+          "../../common/lib/version.ts",
+          "../../common/lib/env-impl.ts",
+          "../../common/lib/env.ts",
+          "../../common/lib/trace.ts",
+          "../../common/lib/lora-adapter-impl.ts",
+          "../../common/lib/tensor-conversion-impl.ts",
+          "../../common/lib/tensor-factory-impl.ts",
+          "../../common/lib/tensor-impl-type-mapping.ts",
+          "../../common/lib/tensor-utils-impl.ts",
+          "../../common/lib/tensor-impl.ts",
+          "../../common/lib/tensor.ts",
+          "../../common/lib/inference-session-impl.ts",
+          "../../common/lib/inference-session.ts",
+          "../../common/lib/lora-adapter.ts",
+          "../../common/lib/tensor-conversion.ts",
+          "../../common/lib/tensor-factory.ts",
+          "../../common/lib/onnx-model.ts",
+          "../../common/lib/onnx-value.ts",
+          "../../common/lib/index.ts",
+          "../lib/wasm/wasm-utils-env.ts",
+          "../lib/wasm/proxy-worker/main.ts",
+          "ort-wasm-simd-threaded.mjs",
+          "../lib/wasm/wasm-utils-import.ts",
+          "../lib/wasm/wasm-factory.ts",
+          "../lib/wasm/wasm-utils.ts",
+          "../lib/wasm/run-options.ts",
+          "../lib/wasm/session-options.ts",
+          "../lib/wasm/wasm-common.ts",
+          "../lib/wasm/wasm-utils-load-file.ts",
+          "../lib/wasm/wasm-core-impl.ts",
+          "../lib/wasm/proxy-wrapper.ts",
+          "../lib/wasm/lora-adapter-handler.ts",
+          "../lib/wasm/session-handler-inference.ts",
+          "../lib/validate-session-options.ts",
+          "../lib/backend-wasm.ts",
+          "../lib/index.ts",
+          "../lib/version.ts"
+        ],
+        "path": "dist/ort.wasm.bundle.min.mjs.map",
+        "sha256": "135fc27fec132a8d1d6649390b779192a073f261f131362fde5051426c61f0fc"
+      },
+      "registry": "https://registry.npmjs.org/onnxruntime-web/1.31.1",
+      "source": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+      "unpacked_bytes": 150622959,
+      "version": "1.31.1"
+    }
+  }
+}

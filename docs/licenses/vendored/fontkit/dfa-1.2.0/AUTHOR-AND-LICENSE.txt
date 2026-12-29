@@ -1,0 +1,16 @@
+package/package.json
+{
+  "name": "dfa",
+  "version": "1.2.0",
+  "author": "Devon Govett <devongovett@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/devongovett/dfa.git"
+  },
+  "license": "MIT"
+}
+
+package/README.md
+## License
+
+MIT

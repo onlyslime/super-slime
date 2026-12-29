@@ -1,0 +1,1211 @@
+{
+  "Node/LICENSE-v24.14.0.txt": {
+    "bytes": 156926,
+    "sha256": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18",
+    "source": "https://raw.githubusercontent.com/nodejs/node/v24.14.0/LICENSE"
+  },
+  "Nunito/LICENSE": {
+    "bytes": 4385,
+    "member": "package/LICENSE",
+    "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "source": "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-6.0.0.tgz"
+  },
+  "WebView2/LICENSE.txt": {
+    "bytes": 1487,
+    "member": "LICENSE.txt",
+    "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4402.50/microsoft.web.webview2.1.0.4402.50.nupkg"
+  },
+  "WebView2/NOTICE.txt": {
+    "bytes": 3894,
+    "member": "NOTICE.txt",
+    "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+    "source": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4402.50/microsoft.web.webview2.1.0.4402.50.nupkg"
+  },
+  "canvas-native/ICU-LICENSE.txt": {
+    "bytes": 27718,
+    "member": "LICENSE (Git blob, base64 decoded)",
+    "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+    "source": "https://api.github.com/repos/unicode-org/icu/git/blobs/5a2eda629500c36c75377c1d693d8b584fcf40e6"
+  },
+  "canvas-native/MPL-2.0.txt": {
+    "associatedCrate": {
+      "archive_sha256": "474a2075f58859e8482495e1a2ae9634754ee383ad09a3c4093b8d9a51910fa3",
+      "manifestFields": [
+        "authors = [\"The Servo Project Developers\"]",
+        "license = \"MPL-2.0\"",
+        "repository = \"https://github.com/servo/stylo\""
+      ],
+      "name": "selectors-0.43.0",
+      "repository": "https://github.com/servo/stylo/tree/32359dc3f17780ee269980cb7a3a7f8597a1dc0e/selectors",
+      "source": "https://static.crates.io/crates/selectors/selectors-0.43.0.crate"
+    },
+    "bytes": 16727,
+    "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+    "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MPL-2.0.txt"
+  },
+  "canvas-native/Skia-LICENSE.txt": {
+    "bytes": 1507,
+    "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
+    "source": "https://raw.githubusercontent.com/google/skia/37e919d8669ebe4a8912dcef03db14b9b55f70c7/LICENSE"
+  },
+  "canvas-native/Unicode-3.0.txt": {
+    "bytes": 1995,
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "source": "https://www.unicode.org/license.txt"
+  },
+  "canvas-native/rust/official/napi-rs-MIT.txt": {
+    "bytes": 2138,
+    "license": "MIT",
+    "revisions": {
+      "417375ad5ef1d8cb4c49edf13d2cc6c0204bb5b1": {
+        "crates": {
+          "napi-3.16.1": {
+            "archive_sha256": "907ff7366fb7182e28edd0f08ef8ac5d6b13b8d65a3c0b3a10bf3ac092437d6b",
+            "path": "crates/napi",
+            "url": "https://static.crates.io/crates/napi/napi-3.16.1.crate"
+          }
+        },
+        "source": "https://raw.githubusercontent.com/napi-rs/napi-rs/417375ad5ef1d8cb4c49edf13d2cc6c0204bb5b1/LICENSE"
+      },
+      "a94cef33f62e74682963dd085e283f52dcec2600": {
+        "crates": {
+          "napi-build-2.6.0": {
+            "archive_sha256": "b899b545d3aa6dca985939059f258c5488d34e4ecf39c274e20009748f4b846d",
+            "path": "crates/build",
+            "url": "https://static.crates.io/crates/napi-build/napi-build-2.6.0.crate"
+          }
+        },
+        "source": "https://raw.githubusercontent.com/napi-rs/napi-rs/a94cef33f62e74682963dd085e283f52dcec2600/LICENSE"
+      },
+      "d9cb526c15e63ba30e06b4d169068c9854180595": {
+        "crates": {
+          "napi-sys-3.4.1": {
+            "archive_sha256": "d153beb7d5c973f4b9395be8a83054a28968b61188f1dd1a2cc2321af22daea2",
+            "path": "crates/sys",
+            "url": "https://static.crates.io/crates/napi-sys/napi-sys-3.4.1.crate"
+          }
+        },
+        "source": "https://raw.githubusercontent.com/napi-rs/napi-rs/d9cb526c15e63ba30e06b4d169068c9854180595/LICENSE"
+      },
+      "f89400d99b136c5c8a27818654b91256832b5bd6": {
+        "crates": {
+          "napi-derive-3.7.0": {
+            "archive_sha256": "d32eb00f92f84cf462fc328f49082b29c2a7d2eebeb1d447d19c1f9fdd9f89ee",
+            "path": "crates/macro",
+            "url": "https://static.crates.io/crates/napi-derive/napi-derive-3.7.0.crate"
+          },
+          "napi-derive-backend-7.0.0": {
+            "archive_sha256": "d1fe28c64d8fc12e69f9b817d0febdbe7914555760f1e353106281b8ff99cc90",
+            "path": "crates/backend",
+            "url": "https://static.crates.io/crates/napi-derive-backend/napi-derive-backend-7.0.0.crate"
+          }
+        },
+        "source": "https://raw.githubusercontent.com/napi-rs/napi-rs/f89400d99b136c5c8a27818654b91256832b5bd6/LICENSE"
+      }
+    },
+    "sha256": "3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215",
+    "source": "https://raw.githubusercontent.com/napi-rs/napi-rs/a94cef33f62e74682963dd085e283f52dcec2600/LICENSE"
+  },
+  "canvas-native/rust/official/simd-MIT.txt": {
+    "bytes": 1062,
+    "license": "MIT",
+    "revisions": {
+      "d74c030d9dc4f3cae02146d1f497ff62726ef09a": {
+        "crates": {
+          "base64-simd-0.8.0": {
+            "archive_sha256": "339abbe78e73178762e23bea9dfd08e697eb3f3301cd4be981c0f78ba5859195",
+            "path": "crates/base64-simd",
+            "url": "https://static.crates.io/crates/base64-simd/base64-simd-0.8.0.crate"
+          },
+          "vsimd-0.8.0": {
+            "archive_sha256": "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64",
+            "path": "crates/vsimd",
+            "url": "https://static.crates.io/crates/vsimd/vsimd-0.8.0.crate"
+          }
+        },
+        "source": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+      }
+    },
+    "sha256": "71674605ec4c087fe9eb534e3e4f9e26eb2e4aabcd76a29fd156c6a844d44b3d",
+    "source": "https://raw.githubusercontent.com/Nugine/simd/d74c030d9dc4f3cae02146d1f497ff62726ef09a/LICENSE"
+  },
+  "canvas-native/sbom.cdx.json": {
+    "bytes": 94155,
+    "member": "package/sbom.cdx.json",
+    "sha256": "61b13237923d63a5f754e50dbd751419cad5e26f6a2bca3505926996e040af21",
+    "source": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz"
+  },
+  "canvas/LICENSE": {
+    "bytes": 2705,
+    "member": "package/LICENSE",
+    "sha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+    "source": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz"
+  },
+  "fluent-color/LICENSE.txt": {
+    "bytes": 1078,
+    "member": "LICENSE (Git blob, base64 decoded)",
+    "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+    "source": "https://api.github.com/repos/microsoft/fluentui-system-icons/contents/LICENSE?ref=1.1.316"
+  },
+  "fontkit/Apache-2.0.txt": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  },
+  "fontkit/Unicode-2020.txt": {
+    "bytes": 1763,
+    "member": "icu4c/LICENSE (first copyright and permission notice)",
+    "sha256": "0efaca9742a27a3f5a7f6f2b5c40a1d227295246e2483308bf83e05871fa202a",
+    "source": "https://raw.githubusercontent.com/unicode-org/icu/release-67-1/icu4c/LICENSE"
+  },
+  "fontkit/browser-ports.txt": {
+    "bytes": 101,
+    "integrity": "sha512-bxdnJw8jIivr2yEyt8IZSGqZkygIJOGAWypXvHXnwKAbUcN4Q/dGTx7K0oAJryC/m6aq6tKutltSeXtuogU6sw==",
+    "lockSha1": "24a1fed4a43257b6b64371d8abc6ce1ab14597e9",
+    "member": "package/readme.md (License)",
+    "sha256": "3ca3bb2b21a3d4a88ee96ac80812cb16ce17f2b8a2ebe33f4e7aa37a6fb32368",
+    "source": "https://registry.npmjs.org/rollup-plugin-node-builtins/-/rollup-plugin-node-builtins-2.1.2.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "version": "2.1.2"
+  },
+  "fontkit/embedded-notices.txt": {
+    "bytes": 9504,
+    "member": "package/dist/fontkit.es.js (deduplicated license comments)",
+    "sha256": "71aed6fb9fb355ec4fcf3daa516ac80c4151c62c2f3367cfdabf2c81bed9f806",
+    "source": "https://registry.npmjs.org/@pdf-lib/fontkit/-/fontkit-1.1.1.tgz"
+  },
+  "fontkit/foliojs-fontkit-LICENSE.txt": {
+    "bytes": 1077,
+    "member": "package/LICENSE",
+    "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440",
+    "source": "https://registry.npmjs.org/fontkit/-/fontkit-3.1.1.tgz"
+  },
+  "fontkit/fork-license-excerpt.txt": {
+    "bytes": 59,
+    "member": "package/README.md (License section)",
+    "sha256": "d38fc981f99cb1d1622bc9815e858ae379f0af5211682dfb17383691b2fa54d6",
+    "source": "https://registry.npmjs.org/@pdf-lib/fontkit/-/fontkit-1.1.1.tgz"
+  },
+  "fontkit/harfbuzz/COPYING": {
+    "bytes": 1690,
+    "sha256": "2a886915de4f296cdae5ed67064f86dba01d0c55286d86e8487f2a5caaf40216",
+    "source": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/1.8.8/COPYING"
+  },
+  "fontkit/harfbuzz/hb-ot-shape-complex-arabic.cc.txt": {
+    "bytes": 1113,
+    "member": "src/hb-ot-shape-complex-arabic.cc (copyright header)",
+    "sha256": "e77a1bd517f4ecee2d247e092c72d9a39e49b7db723b7f0403690173fbe7cb71",
+    "source": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/1.8.8/src/hb-ot-shape-complex-arabic.cc"
+  },
+  "fontkit/harfbuzz/hb-ot-shape-complex-indic.cc.txt": {
+    "bytes": 1113,
+    "member": "src/hb-ot-shape-complex-indic.cc (copyright header)",
+    "sha256": "43a742c46b103b806372e3788a1e1a807384960c4ede2c9eeea680cc4ad50ded",
+    "source": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/1.8.8/src/hb-ot-shape-complex-indic.cc"
+  },
+  "fontkit/harfbuzz/hb-ot-shape-fallback.cc.txt": {
+    "bytes": 1113,
+    "member": "src/hb-ot-shape-fallback.cc (copyright header)",
+    "sha256": "43a742c46b103b806372e3788a1e1a807384960c4ede2c9eeea680cc4ad50ded",
+    "source": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/1.8.8/src/hb-ot-shape-fallback.cc"
+  },
+  "gif-js/browser-pack-LICENSE.txt": {
+    "bytes": 1073,
+    "integrity": "sha512-Az7JJd2VlHv+bIyzXvTunXn4lfwnQepL54nVHBhd8MRzmpo2sDcreO5i/UsZLuydOign0zK+CoBYO8YLiUYWlQ==",
+    "license": "MIT",
+    "matchedMember": "package/_prelude.js",
+    "matchedMemberSha256": "ec94e594cc942627d3a40ffd17f8bc375d479882b29fd1a3ae7b4e46781a17bd",
+    "member": "package/LICENSE",
+    "sameLicenseAndPrelude": {
+      "integrity": "sha512-NbySCoD9oUtZHaR5fSo2PWtno1WeipoTUUFHJSCD4kB7tKXI1J2A+0sdBPTZgab7KLyz54TDBXIkOaB1kNuwjQ==",
+      "source": "https://registry.npmjs.org/browser-pack/-/browser-pack-6.0.1.tgz"
+    },
+    "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+    "source": "https://registry.npmjs.org/browser-pack/-/browser-pack-6.0.2.tgz"
+  },
+  "mathjs/lru-queue-LICENSE.txt": {
+    "bytes": 773,
+    "license": "ISC",
+    "sha256": "e0c15a6fb7cc80e6c3f0b7c45b27685366e3232f69705c8aa5656fb3bff4edc9",
+    "source": "https://raw.githubusercontent.com/medikoo/lru-queue/293caca5b530257ea1edfda3d0e96a891b45efcd/LICENSE"
+  },
+  "mediabunny/MPL-2.0.txt": {
+    "bytes": 16726,
+    "member": "package/LICENSE",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "source": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz"
+  },
+  "mediabunny/halloweeks-MIT.txt": {
+    "bytes": 1068,
+    "sha256": "e6437f2d4632b15155f8577779ff227ac19fa2328d5fdefae13ed797a174b24c",
+    "source": "https://raw.githubusercontent.com/halloweeks/AES-128-CBC/3be68c8b14c9e29917acc36e842978a7ef9b3129/LICENSE"
+  },
+  "mobile-ml/Emscripten-LICENSE.txt": {
+    "bytes": 5093,
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.13/LICENSE"
+  },
+  "mobile-ml/U-2-Net-Apache-2.0.txt": {
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://raw.githubusercontent.com/xuebinqin/U-2-Net/ac7e1c817ecab7c7dff5ce6b1abba61cd213ff29/LICENSE"
+  },
+  "mobile-ml/musl-COPYRIGHT.txt": {
+    "bytes": 6204,
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.13/system/lib/libc/musl/COPYRIGHT"
+  },
+  "mobile-ml/onnxruntime-MIT.txt": {
+    "bytes": 1073,
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+    "source": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE"
+  },
+  "mobile-ml/onnxruntime-ThirdPartyNotices.txt": {
+    "bytes": 338088,
+    "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+    "source": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/ThirdPartyNotices.txt"
+  },
+  "mobile-ml/openai-whisper-MIT.txt": {
+    "bytes": 1063,
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+    "source": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE"
+  },
+  "mobile-ml/rembg-MIT.txt": {
+    "bytes": 1069,
+    "sha256": "90a3215072968fd304669c5389f04f1274a587abdd0507d99dead0f5511f8999",
+    "source": "https://raw.githubusercontent.com/danielgatis/rembg/03326059fbcbf2348bd475413cc66a4619477ec6/LICENSE.txt"
+  },
+  "mobile-ml/vad-cpp-MIT.txt": {
+    "bytes": 1066,
+    "sha256": "e83f0a0e40103b0203f7c737fb5ab9ded4174a5d6d1815439a14eb6261fcf956",
+    "source": "https://raw.githubusercontent.com/mybigday/whisper.rn/4b48946fa56332632f522e5197628024905f9cce/vendor/vad.cpp/LICENSE"
+  },
+  "mobile-ml/whisper-cpp-MIT.txt": {
+    "bytes": 1078,
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "source": "https://raw.githubusercontent.com/mybigday/whisper.rn/4b48946fa56332632f522e5197628024905f9cce/vendor/whisper.cpp/LICENSE"
+  },
+  "mobile-ml/whisper-node-MIT.txt": {
+    "bytes": 1194,
+    "sha256": "dcf058ad1c7a2eac57e41d3d45baae7b10eb3da71b9fa4c7f899b99e56fe3a7e",
+    "source": "https://raw.githubusercontent.com/mybigday/whisper.node/b474a15d218825d2e8d5acecf5140680db760cab/LICENSE"
+  },
+  "mobile-ml/whisper-rn-MIT.txt": {
+    "bytes": 1069,
+    "sha256": "b22eff2c123a71b45b110a2933dd8a4360e119d38dbb8fd2dcf3a85627712883",
+    "source": "https://raw.githubusercontent.com/mybigday/whisper.rn/4b48946fa56332632f522e5197628024905f9cce/LICENSE"
+  },
+  "nodable-entities/LICENSE.txt": {
+    "bytes": 1064,
+    "member": "LICENSE",
+    "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40",
+    "source": "https://github.com/nodable/val-parsers/blob/ac48e7ea591da372be023a481875c747535812b3/LICENSE"
+  },
+  "ocr/Emscripten-LICENSE.txt": {
+    "bytes": 5093,
+    "mirror": "https://cdn.jsdelivr.net/gh/emscripten-core/emscripten@4.0.15/LICENSE",
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/4.0.15/LICENSE"
+  },
+  "ocr/Leptonica-LICENSE.txt": {
+    "bytes": 1521,
+    "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806",
+    "source": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt"
+  },
+  "ocr/Tesseract-AUTHORS.txt": {
+    "bytes": 787,
+    "mirror": "https://cdn.jsdelivr.net/gh/Balearica/tesseract@2a9c1c49c360462733c386d2a44fcd22c4e21411/AUTHORS",
+    "sha256": "720862b7253993b348fe15f37ed6e0d4feb0fc8df8324284d75975d54dd29923",
+    "source": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/AUTHORS"
+  },
+  "ocr/core-Apache-2.0.txt": {
+    "bytes": 11358,
+    "member": "package/LICENSE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "source": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz"
+  },
+  "ocr/giflib-COPYING.txt": {
+    "bytes": 1088,
+    "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+    "source": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING"
+  },
+  "ocr/libjpeg-README.txt": {
+    "bytes": 19110,
+    "mirror": "https://cdn.jsdelivr.net/gh/LuaDist/libjpeg@6c0fcb8ddee365e7abc4d332662b06900612e923/README",
+    "sha256": "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1",
+    "source": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README"
+  },
+  "ocr/libpng-LICENSE.txt": {
+    "bytes": 5345,
+    "mirror": "https://cdn.jsdelivr.net/gh/glennrp/libpng@a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE",
+    "sha256": "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b",
+    "source": "https://raw.githubusercontent.com/glennrp/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE"
+  },
+  "ocr/libtiff-COPYRIGHT.txt": {
+    "bytes": 1146,
+    "mirror": "https://cdn.jsdelivr.net/gh/libsdl-org/libtiff@b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT",
+    "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7",
+    "source": "https://gitlab.com/libtiff/libtiff/-/raw/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT"
+  },
+  "ocr/libwebp-COPYING.txt": {
+    "bytes": 1496,
+    "mirror": "https://cdn.jsdelivr.net/gh/webmproject/libwebp@20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+    "source": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING"
+  },
+  "ocr/libwebp-PATENTS.txt": {
+    "bytes": 1436,
+    "mirror": "https://cdn.jsdelivr.net/gh/webmproject/libwebp@20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS",
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+    "source": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS"
+  },
+  "ocr/naptha-tessdata-Apache-2.0.txt": {
+    "bytes": 11357,
+    "mirror": "https://cdn.jsdelivr.net/gh/naptha/tessdata@806cd9adc8c6e8abc11c782db1818c990576bebc/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/LICENSE"
+  },
+  "ocr/openlibm-LICENSE.md": {
+    "bytes": 5857,
+    "mirror": "https://cdn.jsdelivr.net/gh/JuliaMath/openlibm@ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md",
+    "sha256": "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17",
+    "source": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md"
+  },
+  "ocr/tessdata_best-Apache-2.0.txt": {
+    "bytes": 10173,
+    "mirror": "https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_best@e9f15884bc503cf905c8a1dbbc9cb14458152628/LICENSE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "source": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e9f15884bc503cf905c8a1dbbc9cb14458152628/LICENSE"
+  },
+  "ocr/zlib-README.txt": {
+    "bytes": 5368,
+    "mirror": "https://cdn.jsdelivr.net/gh/madler/zlib@21767c654d31d2dccdde4330529775c6c5fd5389/README",
+    "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd",
+    "source": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README"
+  },
+  "pdf-lib/pdfkit-LICENSE.txt": {
+    "bytes": 1067,
+    "license": "MIT",
+    "sha256": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8",
+    "source": "https://raw.githubusercontent.com/foliojs/pdfkit/1e62e6ffe24b378eb890df507a47610f4c4a7b24/LICENSE"
+  },
+  "pdf-standard-fonts/Adobe-AFM-readme.txt": {
+    "bytes": 828,
+    "member": "lib/matplotlib/mpl-data/fonts/pdfcorefonts/readme.txt",
+    "sha256": "311bfca694884d86006fb96de443b0f4359635921b95fc6c161bb94d013b7292",
+    "source": "https://raw.githubusercontent.com/matplotlib/matplotlib/v3.10.8/lib/matplotlib/mpl-data/fonts/pdfcorefonts/readme.txt"
+  },
+  "pdfjs-dist/LICENSE": {
+    "bytes": 10174,
+    "member": "package/LICENSE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/brotli/LICENSE_BROTLI": {
+    "bytes": 1083,
+    "license": "MIT",
+    "sha256": "2a57418d6b10947fe0dfbec3a600269e2745136c125cbf15b256e5ae18af23cb",
+    "source": "https://raw.githubusercontent.com/mozilla/pdf.js/v6.5.438/external/brotli/LICENSE_BROTLI"
+  },
+  "pdfjs-dist/cmaps/LICENSE": {
+    "bytes": 2080,
+    "member": "package/cmaps/LICENSE",
+    "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/iccs/LICENSE": {
+    "bytes": 6553,
+    "member": "package/iccs/LICENSE",
+    "sha256": "286e4fd7b447330b2c88e23890e3cd0a9d38cb398d4a59cb247f578ccbda3213",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/standard_fonts/LICENSE_FOXIT": {
+    "bytes": 1553,
+    "member": "package/standard_fonts/LICENSE_FOXIT",
+    "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/standard_fonts/LICENSE_LIBERATION": {
+    "bytes": 22154,
+    "member": "package/standard_fonts/LICENSE_LIBERATION",
+    "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_JBIG2": {
+    "bytes": 12862,
+    "member": "package/wasm/LICENSE_JBIG2",
+    "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_OPENJPEG": {
+    "bytes": 2112,
+    "member": "package/wasm/LICENSE_OPENJPEG",
+    "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_PDFJS_JBIG2": {
+    "bytes": 555,
+    "member": "package/wasm/LICENSE_PDFJS_JBIG2",
+    "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_PDFJS_OPENJPEG": {
+    "bytes": 1285,
+    "member": "package/wasm/LICENSE_PDFJS_OPENJPEG",
+    "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_PDFJS_QCMS": {
+    "bytes": 1036,
+    "member": "package/wasm/LICENSE_PDFJS_QCMS",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_PDFJS_QUICKJS": {
+    "bytes": 1075,
+    "member": "package/wasm/LICENSE_PDFJS_QUICKJS",
+    "sha256": "7fdaed3d938f3dfce7189db07e74773c23789143a55db81a95d09dcbfda267b0",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_QCMS": {
+    "bytes": 1121,
+    "member": "package/wasm/LICENSE_QCMS",
+    "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "pdfjs-dist/wasm/LICENSE_QUICKJS": {
+    "bytes": 1130,
+    "member": "package/wasm/LICENSE_QUICKJS",
+    "sha256": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d",
+    "source": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz"
+  },
+  "rnnoise/Emscripten-LICENSE.txt": {
+    "bytes": 5093,
+    "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/LICENSE"
+  },
+  "rnnoise/RNNoise-COPYING.txt": {
+    "bytes": 1612,
+    "sha256": "45d37ca1cdb278c088e1aa85e0e65ca3a534ed86a28dcc96ca16810248a61d35",
+    "source": "https://raw.githubusercontent.com/xiph/rnnoise/372f7b4b76cde4ca1ec4605353dd17898a99de38/COPYING"
+  },
+  "rnnoise/musl-COPYRIGHT.txt": {
+    "bytes": 6204,
+    "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+    "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/3.1.14/system/lib/libc/musl/COPYRIGHT"
+  },
+  "rnnoise/source-notices.txt": {
+    "archive_sha256": "40ff1568af151959933699fcbf2db3ee3c62fa9559557dbf61a65e7a12cd335d",
+    "bytes": 25795,
+    "member": "src/ and include/ · original C/C++ copyright and license headers",
+    "sha256": "28ecc892f645c2a84fe8be498398b8e1855161d16a4d1508b593dbbe7b5372c6",
+    "source": "https://codeload.github.com/xiph/rnnoise/tar.gz/372f7b4b76cde4ca1ec4605353dd17898a99de38"
+  },
+  "saxes/AUTHORS.txt": {
+    "bytes": 408,
+    "member": "AUTHORS",
+    "sha256": "4e9bfee1d0ed0a8bdacbdc1acf0a999b17054aa7bfc52eff00e869472be2a5cc",
+    "source": "https://github.com/lddubeau/saxes/blob/v5.0.1/AUTHORS"
+  },
+  "saxes/LICENSE.txt": {
+    "bytes": 3011,
+    "member": "LICENSE",
+    "sha256": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+    "source": "https://github.com/lddubeau/saxes/blob/v5.0.1/LICENSE"
+  },
+  "sharp-win32-x64/GPL-3.0.txt": {
+    "bytes": 34674,
+    "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+    "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/GPL-3.0-only.txt"
+  },
+  "sharp-win32-x64/LGPL-3.0.txt": {
+    "bytes": 42097,
+    "member": "package/licenses/LGPL-3.0-only.json (licenseText)",
+    "sha256": "6a6609aa2ab575dfd896d395b3bebc4c06937b10fcfdc818c9de25bb7def157b",
+    "source": "https://registry.npmjs.org/spdx-license-list/-/spdx-license-list-6.12.0.tgz"
+  },
+  "sharp-win32-x64/LICENSE": {
+    "bytes": 10464,
+    "member": "package/LICENSE",
+    "sha256": "dc1f5d2d43c5531dfe0acaf4e950ea5dbe3e61e1850cf0e983bda7efc10d6693",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz"
+  },
+  "sharp-win32-x64/MPL-1.1.txt": {
+    "bytes": 23669,
+    "sha256": "6214f8b1300bb9f37b16ebc146f8f61af0187e0025042ff95c8b3030744a8795",
+    "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MPL-1.1.txt"
+  },
+  "sharp-win32-x64/README.md": {
+    "bytes": 4913,
+    "member": "package/README.md",
+    "sha256": "3d083ada5ebafe1e6c227daa7b061d4254b61df4a3901c359ffdeac817ce5866",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz"
+  },
+  "sharp-win32-x64/THIRD-PARTY-NOTICES.md": {
+    "bytes": 4230,
+    "sha256": "6f0d5086e3bcbee12bcdacf5878b31d1104002aeecaeb241d3fff466108082fe",
+    "source": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/THIRD-PARTY-NOTICES.md"
+  },
+  "sharp-win32-x64/versions.json": {
+    "bytes": 596,
+    "member": "package/versions.json",
+    "sha256": "d0211cc39f91a017b11f9fca1a963265d4a9be514c24a2d14f68a6034e5a9222",
+    "source": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.35.6.tgz"
+  },
+  "sharp/LICENSE": {
+    "bytes": 10273,
+    "member": "package/LICENSE",
+    "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+    "source": "https://registry.npmjs.org/sharp/-/sharp-0.35.6.tgz"
+  },
+  "spdx/MIT.txt": {
+    "bytes": 1078,
+    "member": "text/MIT.txt",
+    "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+    "source": "https://github.com/spdx/license-list-data/blob/main/text/MIT.txt"
+  },
+  "vendored/docx/boolbase-2.0.0/LICENSE": {
+    "bytes": 751,
+    "integrity": "sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==",
+    "license": "ISC",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/boolbase",
+    "sha256": "cdf4d87ae0a6c160227263bf4e39a0a10e30e89ae7256e0f7ac7bde0836552c6",
+    "source": "https://registry.npmjs.org/boolbase/-/boolbase-2.0.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "2.0.0"
+  },
+  "vendored/docx/css-select-7.0.0/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-snmjEVXy+1LnwXdxhYvTMj1d9tOh4HxkA1YmoayVBeeyR2C14Pum7fcxJIm4SswYspVy866eYNwlH6xC3/VH5g==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/css-select",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/css-select/-/css-select-7.0.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "7.0.0"
+  },
+  "vendored/docx/css-what-8.0.0/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-DH0Bqq3DNp5tdOReuNyAA+Ev4Y2GS5FMbZpeTLP6C4CDi0h5nL0BmUPChXw3o/qbHLDWHl49sbNqQVY7bMSDdw==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/css-what",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/css-what/-/css-what-8.0.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "8.0.0"
+  },
+  "vendored/docx/dom-serializer-3.1.1/LICENSE": {
+    "bytes": 1075,
+    "integrity": "sha512-4MEa38/QexBob6gFNwu+EGdWvhJ1OKuNwdYY3Y3NyeWDQfnGeDYQUDfIRzWu5B5gsv03so2Uxd28YC6zrsx3Lw==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/dom-serializer",
+    "sha256": "fd495b1bdd024995c6b3bd612584a4e37513250317bb5a6586f62c7756f9aff1",
+    "source": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.1.1.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "3.1.1"
+  },
+  "vendored/docx/domelementtype-3.0.0/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/domelementtype",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "3.0.0"
+  },
+  "vendored/docx/domhandler-6.0.1/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/domhandler",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "6.0.1"
+  },
+  "vendored/docx/domutils-4.0.2/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/domutils",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/domutils/-/domutils-4.0.2.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "4.0.2"
+  },
+  "vendored/docx/entities-8.1.0/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/dom-serializer/node_modules/entities",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/entities/-/entities-8.1.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "8.1.0"
+  },
+  "vendored/docx/entities-9.0.0/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/parse5/node_modules/entities",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "9.0.0"
+  },
+  "vendored/docx/fflate-0.8.3/LICENSE": {
+    "bytes": 1069,
+    "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/fflate",
+    "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+    "source": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "0.8.3"
+  },
+  "vendored/docx/nanoid-6.0.2/LICENSE": {
+    "bytes": 1095,
+    "integrity": "sha512-hIvVOb9Qr1p/9CNNLOe0OlWvgx/ziTsVwKN/GDSsuArN2K0wDiafP3s0SWmsm7o2BdnyS8Z9Z64NFBUbn6ziBg==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/nanoid",
+    "sha256": "4383cb2c3608397ce7a4159502614ed66890f8999c2a9c056dd3b1024d6721f0",
+    "source": "https://registry.npmjs.org/nanoid/-/nanoid-6.0.2.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "6.0.2"
+  },
+  "vendored/docx/nth-check-3.0.1/LICENSE": {
+    "bytes": 1260,
+    "integrity": "sha512-GX0gsdbGVCgnRgbeGaubfjpBXyYRWOOCVeYh08bSQvDZqxz5ndXs1OTfAt/h36G1xvI94YIspsI0sVFqAV9+RQ==",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/nth-check",
+    "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "source": "https://registry.npmjs.org/nth-check/-/nth-check-3.0.1.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "3.0.1"
+  },
+  "vendored/docx/parse5-8.1.1/LICENSE": {
+    "bytes": 1109,
+    "integrity": "sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/parse5",
+    "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+    "source": "https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "8.1.1"
+  },
+  "vendored/docx/parse5-htmlparser2-tree-adapter-8.0.2/LICENSE": {
+    "bytes": 1109,
+    "integrity": "sha512-yI71yUFLajGC0ffjGUKuiAQR0lqG4rGhI1hUwdUOAj1SdDUR40e00tlJVD9khLMynuhR68LPGIU2aQs7sTIU5A==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/parse5-htmlparser2-tree-adapter",
+    "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+    "source": "https://registry.npmjs.org/parse5-htmlparser2-tree-adapter/-/parse5-htmlparser2-tree-adapter-8.0.2.tgz",
+    "sourceLock": "https://github.com/dolanmiu/docx/blob/1d3f2939a40346a825143378a41bf58406676abb/package-lock.json",
+    "vendorOf": "docx@9.21.0",
+    "version": "8.0.2"
+  },
+  "vendored/dompurify/babel-helpers-7.29.20/LICENSE": {
+    "bytes": 1189,
+    "integrity": "sha512-4XQ2h72x+yjcaUL1YSrHhd/OOzR5AKC6eIVS1goz1/4oGAMzRAyAiHPUKzHPmia/HWVna43J4IC148e6jEMIUg==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/@babel/helpers",
+    "sha256": "4be9d87b56a306293223b490c0d0b245e9e94f39884147bf051a6c7b825aeb30",
+    "source": "https://registry.npmjs.org/@babel/helpers/-/helpers-7.29.20.tgz",
+    "sourceLock": "https://github.com/cure53/DOMPurify/blob/cca1200842c1ceaa4c427ae82a7059f558c60213/package-lock.json",
+    "vendorOf": "dompurify@3.5.2",
+    "version": "7.29.20"
+  },
+  "vendored/fontkit/@babel/helpers-7.9.6/LICENSE": {
+    "bytes": 1106,
+    "integrity": "sha512-tI4bUbldloLcHWoRUMAj4g1bF313M/o6fBKhIsb3QnGVPwRm9JsNf/gqMkQ7zjqReABiffPV6RWj7hEglID5Iw==",
+    "license": "MIT",
+    "lockSha1": "092c774743471d0bb6c7de3ad465ab3d3486d580",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/@babel/helpers",
+    "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
+    "source": "https://registry.npmjs.org/@babel/helpers/-/helpers-7.9.6.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "7.9.6"
+  },
+  "vendored/fontkit/@pdf-lib/brotli-0.0.0/AUTHOR-AND-LICENSE.txt": {
+    "bytes": 374,
+    "integrity": "sha512-hUQg09XRVvWglv395r36psY6ysNDOfIRTgVMfsA0/ZXwCk/b0bxjQj/QfpwPWQ/NUkQiiyEDTBoS5Rm0amUbhQ==",
+    "license": "MIT",
+    "lockSha1": "18a5309649d4574dab97fa65c5b49cf50ed8ddb8",
+    "member": "package/package.json (selected fields) + package/README.md (License)",
+    "packageKey": "node_modules/@pdf-lib/brotli",
+    "sha256": "d12a541592b0c5638ba4de1192c8d4685f91c16d171afe4438562f9c51413b25",
+    "source": "https://registry.npmjs.org/@pdf-lib/brotli/-/brotli-0.0.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.0.0"
+  },
+  "vendored/fontkit/@pdf-lib/restructure-0.0.1/AUTHOR-AND-LICENSE.txt": {
+    "bytes": 379,
+    "integrity": "sha512-CgCG7w7GiYxBLo8AyjP3viIiyPyYuoZWXczNTxZQtElXWQN5Vw8A2TGcrvwstCwOrJHfT4KeNGpEvLApVYoBuA==",
+    "license": "MIT",
+    "lockSha1": "e38c81b6ddaa8c982e7780620c89bddfb6c53653",
+    "member": "package/package.json (selected fields) + package/README.md (License)",
+    "packageKey": "node_modules/@pdf-lib/restructure",
+    "sha256": "a69c36a2eff79dbdc9db3a4c7d04ee0e9fa9abe2842469da067316bf2de86314",
+    "source": "https://registry.npmjs.org/@pdf-lib/restructure/-/restructure-0.0.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.0.1"
+  },
+  "vendored/fontkit/@pdf-lib/unicode-properties-0.0.1/LICENSE": {
+    "bytes": 1040,
+    "integrity": "sha512-zPhtCnQ4YuR2CX0h7zqBN7dPe/XN2dL71qi7Xh8JQON2IibogLdezwlEn1AIzs3m/+kjeKxXsQClN/D4U2i5NA==",
+    "license": "MIT",
+    "lockSha1": "7f4a6a5ad7f9ec889449dcc51317217230b2d01f",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/@pdf-lib/unicode-properties",
+    "sha256": "43439dbd4f43837aadab215cdbe5a422cc6323a50c4ea84d8d6bbc3671666a1d",
+    "source": "https://registry.npmjs.org/@pdf-lib/unicode-properties/-/unicode-properties-0.0.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.0.1"
+  },
+  "vendored/fontkit/base64-arraybuffer-0.1.5/LICENSE-MIT": {
+    "bytes": 1062,
+    "integrity": "sha512-437oANT9tP582zZMwSvZGy2nmSeAb8DW2me3y+Uv1Wp2Rulr8Mqlyrv3E7MLxmsiaPSMMDmiDVzgE+e8zlMx9g==",
+    "license": "MIT",
+    "lockSha1": "73926771923b5a19747ad666aa5cd4bf9c6e9ce8",
+    "member": "package/LICENSE-MIT",
+    "packageKey": "node_modules/base64-arraybuffer",
+    "sha256": "f3eca6ff762533fa5a77caf954a143e48afa204668cf97dce758c45a9e006be3",
+    "source": "https://registry.npmjs.org/base64-arraybuffer/-/base64-arraybuffer-0.1.5.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.1.5"
+  },
+  "vendored/fontkit/base64-js-1.3.0/LICENSE": {
+    "bytes": 1066,
+    "integrity": "sha512-ccav/yGvoa80BQDljCxsmmQ3Xvx60/UpBIij5QN21W3wBi/hhIC9OoO+KLpu9IJTS9j4DRVJ3aDDF9cMSoa2lw==",
+    "license": "MIT",
+    "lockSha1": "cab1e6118f051095e58b5281aea8c1cd22bfc0e3",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/@pdf-lib/brotli/node_modules/base64-js",
+    "sha256": "136239d1783a151cdbf6fd7935dd945082b9d0ee2cbb8497cc0ae49e8a743a47",
+    "source": "https://registry.npmjs.org/base64-js/-/base64-js-1.3.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.3.0"
+  },
+  "vendored/fontkit/base64-js-1.3.1/LICENSE": {
+    "bytes": 1081,
+    "integrity": "sha512-mLQ4i2QO1ytvGWFWmcngKO//JXAQueZvwEKtjgQFM4jIK0kU+ytMfplL8j+n5mspOfjHwoAg+9yhb7BwAHm36g==",
+    "license": "MIT",
+    "lockSha1": "58ece8cb75dd07e71ed08c736abc5fac4dbf8df1",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/base64-js",
+    "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+    "source": "https://registry.npmjs.org/base64-js/-/base64-js-1.3.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.3.1"
+  },
+  "vendored/fontkit/buffer-5.6.0/AUTHORS.md": {
+    "bytes": 2328,
+    "integrity": "sha512-/gDYp/UtU0eA1ys8bOs9J6a+E/KWIY+DZ+Q2WESNUA0jFRsJOc0SNUO6xJ5SGA1xueg3NL65W6s+NY5l9cunuw==",
+    "license": "MIT",
+    "lockSha1": "a31749dc7d81d84db08abf937b6b8c4033f62786",
+    "member": "package/AUTHORS.md",
+    "packageKey": "node_modules/buffer",
+    "sha256": "89e72276b56107973052cc2120115afaa71c83c0d032671992b5eb329e9bbe2d",
+    "source": "https://registry.npmjs.org/buffer/-/buffer-5.6.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "5.6.0"
+  },
+  "vendored/fontkit/buffer-5.6.0/LICENSE": {
+    "bytes": 1106,
+    "integrity": "sha512-/gDYp/UtU0eA1ys8bOs9J6a+E/KWIY+DZ+Q2WESNUA0jFRsJOc0SNUO6xJ5SGA1xueg3NL65W6s+NY5l9cunuw==",
+    "license": "MIT",
+    "lockSha1": "a31749dc7d81d84db08abf937b6b8c4033f62786",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/buffer",
+    "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6",
+    "source": "https://registry.npmjs.org/buffer/-/buffer-5.6.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "5.6.0"
+  },
+  "vendored/fontkit/clone-1.0.4/LICENSE": {
+    "bytes": 1070,
+    "integrity": "sha512-JQHZ2QMW6l3aH/j6xCqQThY/9OH4D/9ls34cgkUBiEeocRTU04tHfKPBsUK1PqZCUQM7GiA0IIXJSuXHI64Kbg==",
+    "license": "MIT",
+    "lockSha1": "da309cc263df15994c688ca902179ca3c7cd7c7e",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/clone",
+    "sha256": "3fb0857ef0133928cf72c88dfc464e931486e88778961eedec25585e2321507f",
+    "source": "https://registry.npmjs.org/clone/-/clone-1.0.4.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.4"
+  },
+  "vendored/fontkit/deep-equal-1.1.1/LICENSE": {
+    "bytes": 1140,
+    "integrity": "sha512-yd9c5AdiqVcR+JjcwUQb9DkhJc8ngNr0MahEBGvDiJw8puWab2yZlh+nkasOnZP+EGTAP6rRp2JzJhJZzvNF8g==",
+    "license": "MIT",
+    "lockSha1": "b5c98c942ceffaf7cb051e24e1434a25a2e6076a",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/deep-equal",
+    "sha256": "4839125439c51ef70db530780f90cfa90e3a09b7e18694fc914d5daa2e463d14",
+    "source": "https://registry.npmjs.org/deep-equal/-/deep-equal-1.1.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.1"
+  },
+  "vendored/fontkit/define-properties-1.1.3/LICENSE": {
+    "bytes": 1080,
+    "integrity": "sha512-3MqfYKj2lLzdMSf8ZIZE/V+Zuy+BgD6f164e8K2w7dgnpKArBDerGYpM46IYYcjnkdPNMjPk9A6VFB8+3SKlXQ==",
+    "license": "MIT",
+    "lockSha1": "cf88da6cbee26fe6db7094f61d870cbd84cee9f1",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/define-properties",
+    "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434",
+    "source": "https://registry.npmjs.org/define-properties/-/define-properties-1.1.3.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.3"
+  },
+  "vendored/fontkit/dfa-1.2.0/AUTHOR-AND-LICENSE.txt": {
+    "bytes": 270,
+    "integrity": "sha512-ED3jP8saaweFTjeGX8HQPjeC1YYyZs98jGNZx6IiBvxW7JG5v492kamAQB3m2wop07CvU/RQmzcKr6bgcC5D/Q==",
+    "license": "MIT",
+    "lockSha1": "96ac3204e2d29c49ea5b57af8d92c2ae12790657",
+    "member": "package/package.json (selected fields) + package/README.md (License)",
+    "packageKey": "node_modules/dfa",
+    "sha256": "9e4ca2e8087fe9b5253f7ff00dca5d3a65eb7487be8274345583579387ffb54a",
+    "source": "https://registry.npmjs.org/dfa/-/dfa-1.2.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.2.0"
+  },
+  "vendored/fontkit/es-abstract-1.17.5/LICENSE": {
+    "bytes": 1080,
+    "integrity": "sha512-BR9auzDbySxOcfog0tLECW8l28eRGpDpU3Dm3Hp4q/N+VtLTmyj4EUN088XZWQDW/hzj6sYRDXeOFsaAODKvpg==",
+    "license": "MIT",
+    "lockSha1": "d8c9d1d66c8981fb9200e2251d799eee92774ae9",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/es-abstract",
+    "sha256": "00d402c2bbe7c67369bd01ce2c16b8ed46ccc949a1ee2d6bb8f9606afa8c7434",
+    "source": "https://registry.npmjs.org/es-abstract/-/es-abstract-1.17.5.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.17.5"
+  },
+  "vendored/fontkit/function-bind-1.1.1/LICENSE": {
+    "bytes": 1052,
+    "integrity": "sha512-yIovAzMX49sF8Yl58fSCWJ5svSLuaibPxXQJFLmBObTuCr0Mf1KiPopGM9NiFjiYBCbfaa2Fh6breQ6ANVTI0A==",
+    "license": "MIT",
+    "lockSha1": "a56899d3ea3c9bab874bb9773b7c5ede92f4895d",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/function-bind",
+    "sha256": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+    "source": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.1"
+  },
+  "vendored/fontkit/has-1.0.3/LICENSE-MIT": {
+    "bytes": 1060,
+    "integrity": "sha512-f2dvO0VU6Oej7RkWJGrehjbzMAjFp5/VKPp5tTpWIV4JHHZK1/BxbFRtf/siA2SWTe09caDmVtYYzWEIbBS4zw==",
+    "license": "MIT",
+    "lockSha1": "722d7cbfc1f6aa8241f16dd814e011e1f41e8796",
+    "member": "package/LICENSE-MIT",
+    "packageKey": "node_modules/has",
+    "sha256": "4fe5fd7b3318def0b74f8bf8c9276403f01da628fa8888822661519d80f237d3",
+    "source": "https://registry.npmjs.org/has/-/has-1.0.3.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.3"
+  },
+  "vendored/fontkit/has-symbols-1.0.1/LICENSE": {
+    "bytes": 1071,
+    "integrity": "sha512-PLcsoqu++dmEIZB+6totNFKq/7Do+Z0u4oT0zKOJNl3lYK6vGwwu2hjHs+68OEZbTjiUE9bgOABXbP/GvrS0Kg==",
+    "license": "MIT",
+    "lockSha1": "9f5214758a44196c406d9bd76cebf81ec2dd31e8",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/has-symbols",
+    "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab",
+    "source": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.0.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.1"
+  },
+  "vendored/fontkit/iconv-lite-0.4.24/LICENSE": {
+    "bytes": 1064,
+    "integrity": "sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==",
+    "license": "MIT",
+    "lockSha1": "2022b4b25fbddc21d2f524974a474aafe733908b",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/iconv-lite",
+    "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d",
+    "source": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.4.24"
+  },
+  "vendored/fontkit/ieee754-1.1.13/LICENSE": {
+    "bytes": 1465,
+    "integrity": "sha512-4vf7I2LYV/HaWerSo3XmlMkp5eZ83i+/CDluXi/IGTs/O1sejBNhTtnxzmRZfvOUqj7lZjqHkeTvpgSFDlWZTg==",
+    "license": "BSD-3-Clause",
+    "lockSha1": "ec168558e95aa181fd87d37f55c32bbcb6708b84",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/ieee754",
+    "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1",
+    "source": "https://registry.npmjs.org/ieee754/-/ieee754-1.1.13.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.13"
+  },
+  "vendored/fontkit/is-arguments-1.0.4/LICENSE": {
+    "bytes": 1081,
+    "integrity": "sha512-xPh0Rmt8NE65sNzvyUmWgI1tz3mKq74lGA0mL8LYZcoIzKOzDh6HmrYm3d18k60nHerC8A9Km8kYu87zfSFnLA==",
+    "license": "MIT",
+    "lockSha1": "3faf966c7cba0ff437fb31f6250082fcf0448cf3",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/is-arguments",
+    "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+    "source": "https://registry.npmjs.org/is-arguments/-/is-arguments-1.0.4.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.4"
+  },
+  "vendored/fontkit/is-date-object-1.0.2/LICENSE": {
+    "bytes": 1082,
+    "integrity": "sha512-USlDT524woQ08aoZFzh3/Z6ch9Y/EWXEHQ/AaRN0SkKq4t2Jw2R2339tSXmwuVoY7LLlBCbOIlx2myP/L5zk0g==",
+    "license": "MIT",
+    "lockSha1": "bda736f2cd8fd06d32844e7743bfa7494c3bfd7e",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/is-date-object",
+    "sha256": "c61652db3d2808f667b48af0a358f0d85fd07ad4a0d0b1a50882dec3b764c522",
+    "source": "https://registry.npmjs.org/is-date-object/-/is-date-object-1.0.2.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.2"
+  },
+  "vendored/fontkit/is-regex-1.0.5/LICENSE": {
+    "bytes": 1081,
+    "integrity": "sha512-vlKW17SNq44owv5AQR3Cq0bQPEb8+kF3UKZ2fiZNOWtztYE5i0CzCZxFDwO58qAOWtxdBRVO/V5Qin1wjCqFYQ==",
+    "license": "MIT",
+    "lockSha1": "39d589a358bf18967f726967120b8fc1aed74eae",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/is-regex",
+    "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+    "source": "https://registry.npmjs.org/is-regex/-/is-regex-1.0.5.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.5"
+  },
+  "vendored/fontkit/lodash-4.17.15/LICENSE": {
+    "bytes": 1952,
+    "integrity": "sha512-8xOcRHvCjnocdS5cpwXQXVzmmh5e5+saE2QGoeQmbKmRS6J3VQppPOIt0MnmE+4xlZoumy0GPG0D0MVIQbNA1A==",
+    "license": "MIT",
+    "lockSha1": "b447f6670a0455bbfeedd11392eff330ea097548",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/lodash",
+    "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+    "source": "https://registry.npmjs.org/lodash/-/lodash-4.17.15.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "4.17.15"
+  },
+  "vendored/fontkit/object-is-1.1.2/LICENSE": {
+    "bytes": 1081,
+    "integrity": "sha512-5lHCz+0uufF6wZ7CRFWJN3hp8Jqblpgve06U5CMQ3f//6iDjPr2PEo9MWCjEssDsa+UZEL4PkFpr+BMop6aKzQ==",
+    "license": "MIT",
+    "lockSha1": "c5d2e87ff9e119f78b7a088441519e2eec1573b6",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/object-is",
+    "sha256": "dc0fe5a22d9336f345ee984f9bf56f11f22877a3aa5fd16a1db9a8ca0e23a5d1",
+    "source": "https://registry.npmjs.org/object-is/-/object-is-1.1.2.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.2"
+  },
+  "vendored/fontkit/object-keys-1.1.1/LICENSE": {
+    "bytes": 1080,
+    "integrity": "sha512-NuAESUOUMrlIXOfHKzD6bpPu3tYt3xvjNdRIQ+FeT0lNb4K8WR70CaDxhuNguS2XG+GjkyMwOzsN5ZktImfhLA==",
+    "license": "MIT",
+    "lockSha1": "1c47f272df277f3b1daf061677d9c82e2322c60e",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/object-keys",
+    "sha256": "5640e5cbe2e9f57f6ccfdd8dbfbeadb875495bdbcb69d2666ce3177ccd0942e4",
+    "source": "https://registry.npmjs.org/object-keys/-/object-keys-1.1.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.1.1"
+  },
+  "vendored/fontkit/process-es6-0.11.6/LICENSE": {
+    "bytes": 1098,
+    "integrity": "sha512-GYBRQtL4v3wgigq10Pv58jmTbFXlIiTbSfgnNqZLY0ldUPqy1rRxDI5fCjoCpnM6TqmHQI8ydzTBXW86OYc0gA==",
+    "license": "MIT",
+    "lockSha1": "c6bb389f9a951f82bd4eb169600105bd2ff9c778",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/process-es6",
+    "sha256": "59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b",
+    "source": "https://registry.npmjs.org/process-es6/-/process-es6-0.11.6.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.11.6"
+  },
+  "vendored/fontkit/regexp.prototype.flags-1.3.0/LICENSE": {
+    "bytes": 1080,
+    "integrity": "sha512-2+Q0C5g951OlYlJz6yu5/M33IcsESLlLfsyIaLJaG4FA2r4yP8MvVMJUUP/fVBkSpbbbZlS5gynbEWLipiiXiQ==",
+    "license": "MIT",
+    "lockSha1": "7aba89b3c13a64509dabcf3ca8d9fbb9bdf5cb75",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/regexp.prototype.flags",
+    "sha256": "0c3fb74dd54705869d561cb765495b64c4dada8a127e9cd3390303cd7cb8a770",
+    "source": "https://registry.npmjs.org/regexp.prototype.flags/-/regexp.prototype.flags-1.3.0.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.3.0"
+  },
+  "vendored/fontkit/safer-buffer-2.1.2/LICENSE": {
+    "bytes": 1094,
+    "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
+    "license": "MIT",
+    "lockSha1": "44fa161b0187b9549dd84bb91802f9bd8385cd6a",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/safer-buffer",
+    "sha256": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9",
+    "source": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "2.1.2"
+  },
+  "vendored/fontkit/tiny-inflate-1.0.2/AUTHOR-AND-LICENSE.txt": {
+    "bytes": 280,
+    "integrity": "sha512-fEndoHfuiSlXtvG0EA1gB4uAdy2dbQ3WfOtQw1/Y8NQ9rxtGbGkENwfGmN0wK7OkxDz1lgc5Ei2LQ0oxKDUcVw==",
+    "license": "MIT",
+    "lockSha1": "93d9decffc8805bd57eae4310f0b745e9b6fb3a7",
+    "member": "package/package.json (selected fields) + package/readme.md (License)",
+    "packageKey": "node_modules/unicode-trie/node_modules/tiny-inflate",
+    "sha256": "0e421801c90d89e268daa6abca59366e40243f09859066f935a6cafd3c6844de",
+    "source": "https://registry.npmjs.org/tiny-inflate/-/tiny-inflate-1.0.2.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.2"
+  },
+  "vendored/fontkit/tiny-inflate-1.0.3/LICENSE": {
+    "bytes": 1077,
+    "integrity": "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==",
+    "license": "MIT",
+    "lockSha1": "122715494913a1805166aaf7c93467933eea26c4",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/tiny-inflate",
+    "sha256": "c0df7f551401f8f80197ff31bf69b8cd23727d127423403282514d242a3ab132",
+    "source": "https://registry.npmjs.org/tiny-inflate/-/tiny-inflate-1.0.3.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "1.0.3"
+  },
+  "vendored/fontkit/unicode-trie-0.3.1/AUTHOR-AND-LICENSE.txt": {
+    "bytes": 280,
+    "integrity": "sha512-WgVuO0M2jDl7hVfbPgXv2LUrD81HM0bQj/bvLGiw6fJ4Zo8nNFnDrA0/hU2Te/wz6pjxCm5cxJwtLjo2eyV51Q==",
+    "license": "MIT",
+    "lockSha1": "d671dddd89101a08bac37b6a5161010602052085",
+    "member": "package/package.json (selected fields) + package/README.md (License)",
+    "packageKey": "node_modules/unicode-trie",
+    "sha256": "17e9997f88c533a74ecae3347d58f8853921aa92fdece5e2434a349b091c209e",
+    "source": "https://registry.npmjs.org/unicode-trie/-/unicode-trie-0.3.1.tgz",
+    "sourceLock": "https://github.com/Hopding/fontkit/blob/72b8e42bd6a398d496a63a6d483eabeed43861fb/yarn.lock",
+    "vendorOf": "@pdf-lib/fontkit@1.1.1",
+    "version": "0.3.1"
+  },
+  "vendored/pdf-lib/pako-1.0.10/LICENSE": {
+    "bytes": 1104,
+    "integrity": "sha512-0DTvPVU3ed8+HNXOu5Bs+o//Mbdj9VNQMUOe9oKCwh8l0GNwpTDMKCWbRjgtD291AWnkAgkqA/LOnQS8AmS1tw==",
+    "license": "(MIT AND Zlib)",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/pako",
+    "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+    "source": "https://registry.npmjs.org/pako/-/pako-1.0.10.tgz",
+    "sourceLock": "https://github.com/Hopding/pdf-lib/blob/v1.17.1/yarn.lock",
+    "vendorOf": "pdf-lib@1.17.1",
+    "version": "1.0.10"
+  },
+  "vendored/pdf-lib/pako-1.0.10/zlib-1.txt": {
+    "bytes": 960,
+    "integrity": "sha512-0DTvPVU3ed8+HNXOu5Bs+o//Mbdj9VNQMUOe9oKCwh8l0GNwpTDMKCWbRjgtD291AWnkAgkqA/LOnQS8AmS1tw==",
+    "license": "(MIT AND Zlib)",
+    "member": "package/lib/zlib/adler32.js + package/lib/zlib/constants.js + package/lib/zlib/crc32.js + package/lib/zlib/deflate.js + package/lib/zlib/gzheader.js + package/lib/zlib/inffast.js + package/lib/zlib/inflate.js + package/lib/zlib/inftrees.js + package/lib/zlib/messages.js + package/lib/zlib/trees.js + package/lib/zlib/zstream.js (Zlib copyright header)",
+    "packageKey": "node_modules/pako",
+    "sha256": "170d7d544d380b38d5f76ab5eda29475b44ef537f4564163d6d9bece85c51c13",
+    "source": "https://registry.npmjs.org/pako/-/pako-1.0.10.tgz",
+    "sourceLock": "https://github.com/Hopding/pdf-lib/blob/v1.17.1/yarn.lock",
+    "vendorOf": "pdf-lib@1.17.1",
+    "version": "1.0.10"
+  },
+  "vendored/pdf-lib/tslib-1.11.1/CopyrightNotice.txt": {
+    "bytes": 834,
+    "integrity": "sha512-aZW88SY8kQbU7gpV19lN24LtXh/yD4ZZg6qieAJDDg+YBsJcSmLGK9QpnUjAKVG/xefmvJGd1WUmfpT/g6AJGA==",
+    "license": "Apache-2.0",
+    "member": "package/CopyrightNotice.txt",
+    "packageKey": "node_modules/tslib",
+    "sha256": "19246466cb51e46c12b22e43b4d2703ac981cb4295d061d6e20609bd5845510b",
+    "source": "https://registry.npmjs.org/tslib/-/tslib-1.11.1.tgz",
+    "sourceLock": "https://github.com/Hopding/pdf-lib/blob/v1.17.1/yarn.lock",
+    "vendorOf": "pdf-lib@1.17.1",
+    "version": "1.11.1"
+  },
+  "vendored/pdf-lib/tslib-1.11.1/LICENSE.txt": {
+    "bytes": 9197,
+    "integrity": "sha512-aZW88SY8kQbU7gpV19lN24LtXh/yD4ZZg6qieAJDDg+YBsJcSmLGK9QpnUjAKVG/xefmvJGd1WUmfpT/g6AJGA==",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE.txt",
+    "packageKey": "node_modules/tslib",
+    "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+    "source": "https://registry.npmjs.org/tslib/-/tslib-1.11.1.tgz",
+    "sourceLock": "https://github.com/Hopding/pdf-lib/blob/v1.17.1/yarn.lock",
+    "vendorOf": "pdf-lib@1.17.1",
+    "version": "1.11.1"
+  },
+  "vendored/pdfjs-dist/core-js-3.51.0/LICENSE": {
+    "bytes": 1134,
+    "integrity": "sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "packageKey": "node_modules/core-js",
+    "sha256": "b87653fff2d44426ab5cd4723cee3b1364dc8d35a0acdf098c54689543123bf8",
+    "source": "https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz",
+    "sourceLock": "https://github.com/mozilla/pdf.js/blob/v6.5.438/package-lock.json",
+    "vendorOf": "pdfjs-dist@6.5.438",
+    "version": "3.51.0"
+  }
+}

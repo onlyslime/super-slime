@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ort-js",
+    "package": "onnxruntime-web",
+    "version": "1.31.1",
+    "format": "matte",
+    "uses": [
+      "image.cutout"
+    ],
+    "file": "dist/ort.wasm.bundle.min.mjs",
+    "size": 77024,
+    "hash": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd"
+  },
+  {
+    "id": "ort-wasm",
+    "package": "onnxruntime-web",
+    "version": "1.31.1",
+    "format": "matte",
+    "uses": [
+      "image.cutout"
+    ],
+    "file": "dist/ort-wasm-simd-threaded.wasm",
+    "size": 14848852,
+    "hash": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  },
+  {
+    "id": "u2netp",
+    "package": "@rmbg/model-u2netp",
+    "version": "0.0.1",
+    "format": "matte",
+    "uses": [
+      "image.cutout"
+    ],
+    "file": "u2netp.onnx",
+    "size": 4574861,
+    "hash": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  },
+  {
+    "id": "whisper-js",
+    "package": "@fugood/node-whisper-wasm",
+    "version": "1.2.0-rc.3",
+    "format": "speech",
+    "uses": [
+      "audio.transcribe",
+      "video.transcribe"
+    ],
+    "file": "wasm/whisper-node.js",
+    "size": 128967,
+    "hash": "6c8c1b9ac89e65e6da97016672d74808c42b5592d5e67b922dd4460c20ecf349"
+  },
+  {
+    "id": "whisper-wasm",
+    "package": "@fugood/node-whisper-wasm",
+    "version": "1.2.0-rc.3",
+    "format": "speech",
+    "uses": [
+      "audio.transcribe",
+      "video.transcribe"
+    ],
+    "file": "wasm/whisper-node.wasm",
+    "size": 4732910,
+    "hash": "b59f45402049480b1ecc697cacb1ea1cdbe47022e0db74d5bdcd0b194e27ab72"
+  },
+  {
+    "id": "whisper-model",
+    "package": "ggerganov/whisper.cpp",
+    "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "format": "speech",
+    "uses": [
+      "audio.transcribe",
+      "video.transcribe"
+    ],
+    "file": "ggml-tiny-q5_1.bin",
+    "size": 32152673,
+    "hash": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+  }
+]

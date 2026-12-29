@@ -1,0 +1,10 @@
+{
+  "version": "v0.0.0-85857953",
+  "entry": "u2netp.onnx",
+  "assets": [{
+    "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+    "fallback": "https://api.github.com/repos/danielgatis/rembg/releases/assets/85857953",
+    "size": 4574861,
+    "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  }]
+}

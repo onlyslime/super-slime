@@ -1,0 +1,19 @@
+package/package.json
+{
+  "name": "@pdf-lib/restructure",
+  "version": "0.0.1",
+  "author": "Andrew Dillon <andrew.dillon.j@gmail.com>",
+  "contributors": [
+    "Devon Govett <devongovett@gmail.com> (http://badassjs.com/)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/Hopding/restructure.git"
+  },
+  "license": "MIT"
+}
+
+package/README.md
+## License
+
+MIT

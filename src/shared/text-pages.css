@@ -1,0 +1,8 @@
+.text-pager{display:flex;align-items:center;gap:3px;min-width:0;min-height:36px;flex-wrap:wrap;background:var(--surface);font-size:12px;color:var(--dim);margin-bottom:6px;user-select:none;font-variant-numeric:tabular-nums}
+.text-pager button,.text-pager select{height:30px;border-radius:7px;padding:0 5px;color:var(--accent);background:transparent}
+.text-pager button{min-width:28px}
+.text-pager select{appearance:auto;border:1px solid var(--line);width:auto;max-width:115px;background:var(--surface);font:inherit}
+.text-pager button:hover:not(:disabled){background:var(--bg)}
+.text-pager .pager-label{margin-right:auto}
+.text-pager .pager-edit{margin-left:auto;font-weight:600}
+.text-pager select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}

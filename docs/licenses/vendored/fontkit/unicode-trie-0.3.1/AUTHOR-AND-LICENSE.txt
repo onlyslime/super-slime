@@ -1,0 +1,16 @@
+package/package.json
+{
+  "name": "unicode-trie",
+  "version": "0.3.1",
+  "author": "Devon Govett <devongovett@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/devongovett/unicode-trie.git"
+  },
+  "license": "MIT"
+}
+
+package/README.md
+## License
+
+MIT

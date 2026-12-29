@@ -1,0 +1,8 @@
+.share-offer{margin-top:14px}
+.share-head,.share-actions{display:flex;align-items:center;gap:9px}
+.share-head>svg{color:var(--accent)}
+.share-head strong{font-size:17px;flex:1}
+.share-head .icon{margin-right:-7px}
+.share-offer p{color:var(--dim);font-size:13px;line-height:1.6;margin:3px 0 14px}
+.share-actions button{flex:1;min-width:0;min-height:44px;padding:8px 5px;font-size:14px}
+@media(max-width:340px){.share-actions button{font-size:13px}}

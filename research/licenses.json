@@ -1,0 +1,685 @@
+{
+  "101arrowz/fflate": {
+    "bytes": 1069,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+    "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.4.tgz",
+    "version": "0.8.4"
+  },
+  "Brooooooklyn/canvas": {
+    "bytes": 2705,
+    "collected_at": "2026-12-27T04:23:00Z",
+    "sha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+    "url": "https://raw.githubusercontent.com/Brooooooklyn/canvas/main/LICENSE"
+  },
+  "BurntSushi/ripgrep": {
+    "bytes": 1081,
+    "collected_at": "2026-12-27T04:22:38Z",
+    "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+    "url": "https://raw.githubusercontent.com/BurntSushi/ripgrep/master/LICENSE-MIT"
+  },
+  "CorentinTh/it-tools": {
+    "bytes": 35148,
+    "collected_at": "2026-12-27T04:24:13Z",
+    "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+    "url": "https://raw.githubusercontent.com/CorentinTh/it-tools/main/LICENSE"
+  },
+  "DanBloomberg/leptonica": {
+    "bytes": 1521,
+    "collected_at": "2026-12-27T09:33:05Z",
+    "member": "",
+    "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806",
+    "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt"
+  },
+  "DevToys-app/DevToys": {
+    "bytes": 1055,
+    "collected_at": "2026-12-27T04:24:02Z",
+    "sha256": "dab6c9a4f219185c9d26fe229c8f55881628fd0e11a79e19dd794c08c1a81425",
+    "url": "https://raw.githubusercontent.com/DevToys-app/DevToys/main/LICENSE.md"
+  },
+  "FFmpeg/FFmpeg": {
+    "bytes": 4352,
+    "collected_at": "2026-12-27T04:20:53Z",
+    "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8",
+    "url": "https://raw.githubusercontent.com/FFmpeg/FFmpeg/master/LICENSE.md"
+  },
+  "Flow-Launcher/Flow.Launcher": {
+    "bytes": 1103,
+    "collected_at": "2026-12-27T04:20:52Z",
+    "sha256": "bf98c8f4d21a3d87cadf807aca4f977df76c191916ebc6aee0e3e62af9cc1a23",
+    "url": "https://raw.githubusercontent.com/Flow-Launcher/Flow.Launcher/dev/LICENSE"
+  },
+  "Hopding/fontkit": {
+    "bytes": 16875,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/README.md",
+    "sha256": "7315fcc54511f5ffc906969c39333f93cd47f5217ab014fe45acff14bd5ec4c0",
+    "url": "https://registry.npmjs.org/@pdf-lib/fontkit/-/fontkit-1.1.1.tgz",
+    "version": "1.1.1"
+  },
+  "Hopding/pdf-lib": {
+    "bytes": 1070,
+    "collected_at": "2026-12-27T04:23:04Z",
+    "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
+    "url": "https://raw.githubusercontent.com/Hopding/pdf-lib/master/LICENSE.md"
+  },
+  "Hopding/upng": {
+    "bytes": 1065,
+    "collected_at": "2026-12-27T05:32:26Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "c1fb8861eca211bf5aea574358aba7039396c0c1824c2a1477cc126d398efd89",
+    "url": "https://registry.npmjs.org/@pdf-lib/upng/-/upng-1.0.1.tgz",
+    "version": "1.0.1"
+  },
+  "ImageMagick/ImageMagick": {
+    "bytes": 12557,
+    "collected_at": "2026-12-27T04:20:59Z",
+    "sha256": "131447ad0099069beaa32acf1700716eea294a5bdf936d8211d7026b1849e5d4",
+    "url": "https://raw.githubusercontent.com/ImageMagick/ImageMagick/main/LICENSE"
+  },
+  "KaTeX/KaTeX": {
+    "bytes": 1107,
+    "collected_at": "2026-12-27T04:23:39Z",
+    "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3",
+    "url": "https://raw.githubusercontent.com/KaTeX/KaTeX/main/LICENSE"
+  },
+  "MicrosoftEdge/WebView2Samples": {
+    "collected_at": "2026-12-27T04:29:35Z",
+    "license": "no top-level license found, use documentation only",
+    "url": "https://github.com/MicrosoftEdge/WebView2Samples"
+  },
+  "MikeKovarik/exifr": {
+    "bytes": 1081,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "e32a745bc4816c774d8e26bb9f04acde451b54669079e8b728d22fe9805c1225",
+    "url": "https://registry.npmjs.org/exifr/-/exifr-7.1.3.tgz",
+    "version": "7.1.3"
+  },
+  "NaturalIntelligence/fast-xml-parser": {
+    "bytes": 1073,
+    "collected_at": "2026-12-27T04:23:37Z",
+    "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745",
+    "url": "https://raw.githubusercontent.com/NaturalIntelligence/fast-xml-parser/master/LICENSE"
+  },
+  "PaddlePaddle/PaddleOCR": {
+    "bytes": 11376,
+    "collected_at": "2026-12-27T04:21:14Z",
+    "sha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
+    "url": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE"
+  },
+  "SheetJS/sheetjs": {
+    "bytes": 11355,
+    "collected_at": "2026-12-27T04:23:48Z",
+    "sha256": "4d2a38ac35cda06a555c84074a819d413339cd3691b822cae50f8f322fe01f64",
+    "url": "https://raw.githubusercontent.com/SheetJS/sheetjs/github/LICENSE"
+  },
+  "Stirling-Tools/Stirling-PDF": {
+    "bytes": 2771,
+    "collected_at": "2026-12-27T04:20:45Z",
+    "sha256": "e37c7ec776906aebe25e48288da4305afd45dee92f0231ddec68af59cbd7736b",
+    "url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/main/LICENSE"
+  },
+  "Tichau/FileConverter": {
+    "bytes": 35149,
+    "collected_at": "2026-12-27T04:21:11Z",
+    "sha256": "04ead70876b85465850b50bde32652a6e7fc35a407fb5df9d36952fabf9c6670",
+    "url": "https://raw.githubusercontent.com/Tichau/FileConverter/integration/LICENSE.md"
+  },
+  "Vanilagy/mediabunny": {
+    "bytes": 16726,
+    "collected_at": "2026-12-27T08:55:41Z",
+    "license": "MPL-2.0",
+    "member": "package/LICENSE",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "url": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz",
+    "version": "1.66.8"
+  },
+  "adaltas/node-csv": {
+    "bytes": 1074,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "032efe3de772e9f85c722ee9ff7ccd5cab01e024296b2b8d25893bf779be9360",
+    "url": "https://registry.npmjs.org/csv-parse/-/csv-parse-7.0.3.tgz",
+    "version": "7.0.3"
+  },
+  "apache/echarts": {
+    "bytes": 11990,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE",
+    "sha256": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a",
+    "url": "https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz",
+    "version": "6.1.0"
+  },
+  "archiverjs/node-archiver": {
+    "bytes": 1079,
+    "collected_at": "2026-12-27T04:23:30Z",
+    "sha256": "9e23899170d96e708b24a2afce11e96d169c8cebf1bd24ac60b675a400cb1cf1",
+    "url": "https://raw.githubusercontent.com/archiverjs/node-archiver/master/LICENSE"
+  },
+  "citation-js/citation-js": {
+    "bytes": 1088,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE.md",
+    "sha256": "f1b1ce790ec4a574930a32b6d684e0a69a3abe044655bc4ba2841ec12ad52705",
+    "url": "https://registry.npmjs.org/@citation-js/core/-/core-0.9.0.tgz",
+    "version": "0.9.0"
+  },
+  "cozmo/jsQR": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "url": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
+    "version": "1.4.0"
+  },
+  "cure53/DOMPurify": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T04:23:39Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/cure53/DOMPurify/main/LICENSE"
+  },
+  "danielgatis/rembg": {
+    "bytes": 1069,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "90a3215072968fd304669c5389f04f1274a587abdd0507d99dead0f5511f8999",
+    "url": "https://raw.githubusercontent.com/danielgatis/rembg/03326059fbcbf2348bd475413cc66a4619477ec6/LICENSE.txt"
+  },
+  "dolanmiu/docx": {
+    "bytes": 1072,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "b5b2364c0c95a26b2a2399d7e706a61acac680be1d5b180b00592ee85830bffb",
+    "url": "https://registry.npmjs.org/docx/-/docx-9.21.0.tgz",
+    "version": "9.21.0"
+  },
+  "dotnet/winforms": {
+    "bytes": 1115,
+    "collected_at": "2026-12-27T04:58:42Z",
+    "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+    "url": "https://raw.githubusercontent.com/dotnet/winforms/main/LICENSE.TXT"
+  },
+  "dotnet/wpf": {
+    "bytes": 1115,
+    "collected_at": "2026-12-27T04:24:09Z",
+    "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+    "url": "https://raw.githubusercontent.com/dotnet/wpf/main/LICENSE.TXT"
+  },
+  "eemeli/yaml": {
+    "bytes": 738,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "ISC",
+    "member": "package/LICENSE",
+    "sha256": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869",
+    "url": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+    "version": "2.9.1"
+  },
+  "electron/electron": {
+    "bytes": 1096,
+    "collected_at": "2026-12-27T04:22:50Z",
+    "sha256": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
+    "url": "https://raw.githubusercontent.com/electron/electron/main/LICENSE"
+  },
+  "evanw/esbuild": {
+    "bytes": 1069,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/LICENSE.md",
+    "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+    "url": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+    "version": "0.28.2"
+  },
+  "exceljs/exceljs": {
+    "bytes": 1084,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "2ed526b7e7c7681dc2347995b5036ddf73dc27d0539cdea59b6d4a72b63a57a0",
+    "url": "https://registry.npmjs.org/exceljs/-/exceljs-4.4.0.tgz",
+    "version": "4.4.0"
+  },
+  "facebook/react": {
+    "bytes": 1088,
+    "collected_at": "2026-12-27T04:22:42Z",
+    "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "url": "https://raw.githubusercontent.com/react/react/main/LICENSE"
+  },
+  "fb55/htmlparser2": {
+    "bytes": 1104,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "204cfa747341660e4da64cd23e8c876c6b20279d247f48564993d3fc4a2eab47",
+    "url": "https://registry.npmjs.org/htmlparser2/-/htmlparser2-12.0.0.tgz",
+    "version": "12.0.0"
+  },
+  "foliojs/fontkit": {
+    "bytes": 1077,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "member": "package/LICENSE",
+    "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440",
+    "url": "https://registry.npmjs.org/fontkit/-/fontkit-3.1.1.tgz"
+  },
+  "fontsource/font-files": {
+    "bytes": 4385,
+    "collected_at": "2026-12-27T05:40:44Z",
+    "license": "OFL-1.1",
+    "member": "package/LICENSE",
+    "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "url": "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-6.0.0.tgz",
+    "version": "6.0.0"
+  },
+  "ggml-org/whisper.cpp": {
+    "bytes": 1078,
+    "collected_at": "2026-12-27T04:21:22Z",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/LICENSE"
+  },
+  "google/skia": {
+    "bytes": 1507,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "member": "",
+    "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
+    "url": "https://raw.githubusercontent.com/google/skia/37e919d8669ebe4a8912dcef03db14b9b55f70c7/LICENSE"
+  },
+  "googlefonts/nunito": {
+    "bytes": 4385,
+    "collected_at": "2026-12-27T05:42:24Z",
+    "member": "package/LICENSE",
+    "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "url": "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-6.0.0.tgz"
+  },
+  "huggingface/transformers.js": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T10:59:58Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/huggingface/transformers.js/87805fb5be2eed9b7a857b824720a7ceb0bdf284/LICENSE"
+  },
+  "iconify/icon-sets": {
+    "bytes": 562,
+    "collected_at": "2026-12-27T05:40:44Z",
+    "license": "MIT",
+    "member": "package/info.json",
+    "sha256": "33bbbfe28195b905b7e99ca9555c10531c9d0cc5dcf8a65fc559776b9c6f24d2",
+    "url": "https://registry.npmjs.org/@iconify-json/fluent-color/-/fluent-color-1.2.21.tgz",
+    "version": "1.2.21"
+  },
+  "jgm/pandoc": {
+    "bytes": 17763,
+    "collected_at": "2026-12-27T04:21:13Z",
+    "sha256": "3ebfbf9235b049d384cdba5a66a1a3434bb544391e720b76faa8e1b3ee61a4e5",
+    "url": "https://raw.githubusercontent.com/jgm/pandoc/main/COPYING.md"
+  },
+  "jitsi/rnnoise-wasm": {
+    "bytes": 12588,
+    "collected_at": "2026-12-27T10:20:55Z",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE",
+    "sha256": "4646d0ab74a05730f8b3b12b6376ddccb7f0905ee5b69265b3d873b97ace3e94",
+    "url": "https://registry.npmjs.org/@jitsi/rnnoise-wasm/-/rnnoise-wasm-0.2.1.tgz",
+    "version": "0.2.1"
+  },
+  "jnordberg/gif.js": {
+    "bytes": 4136,
+    "collected_at": "2026-12-27T08:42:11Z",
+    "license": "MIT",
+    "member": "package/README.md",
+    "sha256": "d17bd2440e9fc1e015401ae5f43712288631c53289a4ef8df166f878f3e3d4ec",
+    "url": "https://registry.npmjs.org/gif.js/-/gif.js-0.2.0.tgz",
+    "version": "0.2.0"
+  },
+  "josdejong/mathjs": {
+    "bytes": 10172,
+    "collected_at": "2026-12-27T04:23:39Z",
+    "sha256": "3b0f65a9308588e12b619b2f05c788b4a5f41220006ce563b826b0feb489fd26",
+    "url": "https://raw.githubusercontent.com/josdejong/mathjs/develop/LICENSE"
+  },
+  "k2-fsa/sherpa-onnx": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T10:59:59Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/372085d359e260744843084ba9f5849a62ff96cb/LICENSE"
+  },
+  "kpdecker/jsdiff": {
+    "bytes": 1546,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "BSD-3-Clause",
+    "member": "package/LICENSE",
+    "sha256": "eda81a415869e67809f6a9f3fd6056062cb83a462118e07eec5e92b2e0c40ce9",
+    "url": "https://registry.npmjs.org/diff/-/diff-10.0.1.tgz",
+    "version": "10.0.1"
+  },
+  "krisk/Fuse": {
+    "bytes": 11343,
+    "collected_at": "2026-12-27T04:22:55Z",
+    "sha256": "cc807e3caa26cdee316bab2ff6fdb508a2f619b74959fe59e513ef6e61635ebe",
+    "url": "https://raw.githubusercontent.com/krisk/Fuse/main/LICENSE"
+  },
+  "libvips/build-win64-mxe": {
+    "bytes": 1076,
+    "collected_at": "2026-12-27T05:24:50Z",
+    "sha256": "ae36cd312256b63ddce155d4412124518f77523dab937b15edd53cc2ee2f9b2a",
+    "url": "https://github.com/libvips/build-win64-mxe/blob/v8.18.8/LICENSE"
+  },
+  "libvips/libvips": {
+    "bytes": 26530,
+    "collected_at": "2026-12-27T04:22:58Z",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "url": "https://raw.githubusercontent.com/libvips/libvips/master/LICENSE"
+  },
+  "lovell/sharp": {
+    "bytes": 10273,
+    "collected_at": "2026-12-27T04:22:57Z",
+    "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68",
+    "url": "https://raw.githubusercontent.com/lovell/sharp/main/LICENSE"
+  },
+  "lovell/sharp-libvips": {
+    "bytes": 4230,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "member": "",
+    "sha256": "6f0d5086e3bcbee12bcdacf5878b31d1104002aeecaeb241d3fff466108082fe",
+    "url": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/THIRD-PARTY-NOTICES.md"
+  },
+  "lucide-icons/lucide": {
+    "bytes": 3208,
+    "collected_at": "2026-12-27T04:22:52Z",
+    "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "url": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE"
+  },
+  "mapbox/pixelmatch": {
+    "bytes": 738,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "ISC",
+    "member": "package/LICENSE",
+    "sha256": "cfec0482fb785fe27e3b368a2d9e84bf7a61b275e83ec582bf288e98cd530bb0",
+    "url": "https://registry.npmjs.org/pixelmatch/-/pixelmatch-8.0.0.tgz",
+    "version": "8.0.0"
+  },
+  "markedjs/marked": {
+    "bytes": 2942,
+    "collected_at": "2026-12-27T04:23:38Z",
+    "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+    "url": "https://raw.githubusercontent.com/markedjs/marked/master/LICENSE"
+  },
+  "microsoft/PowerToys": {
+    "bytes": 1120,
+    "collected_at": "2026-12-27T04:24:02Z",
+    "sha256": "1eb3cbe7f022addbfc6d65cb2e39aca5b24333942ed843aa10c03befd71ee225",
+    "url": "https://raw.githubusercontent.com/microsoft/PowerToys/main/LICENSE"
+  },
+  "microsoft/TypeScript": {
+    "bytes": 9142,
+    "collected_at": "2026-12-27T04:22:52Z",
+    "sha256": "a5e9f9b1575301c7a7a03508fdaa2e05a918cc17fd21c6e898096a96d6a34f61",
+    "url": "https://raw.githubusercontent.com/microsoft/TypeScript/main/LICENSE.txt"
+  },
+  "microsoft/fluentui-system-icons": {
+    "bytes": 1078,
+    "collected_at": "2026-12-27T05:42:24Z",
+    "member": "LICENSE (Git blob, base64 decoded)",
+    "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+    "url": "https://api.github.com/repos/microsoft/fluentui-system-icons/contents/LICENSE?ref=1.1.316"
+  },
+  "microsoft/microsoft-ui-xaml": {
+    "bytes": 1162,
+    "collected_at": "2026-12-27T04:23:05Z",
+    "sha256": "27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0",
+    "url": "https://raw.githubusercontent.com/microsoft/microsoft-ui-xaml/main/LICENSE"
+  },
+  "microsoft/onnxruntime": {
+    "bytes": 1073,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+    "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.31.1/LICENSE"
+  },
+  "microsoft/playwright": {
+    "bytes": 11601,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE",
+    "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+    "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+    "version": "1.66.1"
+  },
+  "mixmark-io/turndown": {
+    "bytes": 1069,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "a055e3a15db4b4cbb5af381230eba085603126d7d5d8c4dae45ee85b877a9729",
+    "url": "https://registry.npmjs.org/turndown/-/turndown-7.2.5.tgz",
+    "version": "7.2.5"
+  },
+  "mozilla/pdf.js": {
+    "bytes": 10174,
+    "collected_at": "2026-12-27T04:22:59Z",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "url": "https://raw.githubusercontent.com/mozilla/pdf.js/master/LICENSE"
+  },
+  "mwilliamson/mammoth.js": {
+    "bytes": 1307,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "BSD-2-Clause",
+    "member": "package/LICENSE",
+    "sha256": "6663bbd049205d38a496ccacb412a151980b444627d38de218b3b809aef330f1",
+    "url": "https://registry.npmjs.org/mammoth/-/mammoth-1.13.1.tgz",
+    "version": "1.13.1"
+  },
+  "mybigday/whisper.node": {
+    "bytes": 1194,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "dcf058ad1c7a2eac57e41d3d45baae7b10eb3da71b9fa4c7f899b99e56fe3a7e",
+    "url": "https://raw.githubusercontent.com/mybigday/whisper.node/b474a15d218825d2e8d5acecf5140680db760cab/LICENSE"
+  },
+  "mybigday/whisper.rn": {
+    "bytes": 1069,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "b22eff2c123a71b45b110a2933dd8a4360e119d38dbb8fd2dcf3a85627712883",
+    "url": "https://raw.githubusercontent.com/mybigday/whisper.rn/4b48946fa56332632f522e5197628024905f9cce/LICENSE"
+  },
+  "naptha/tessdata": {
+    "bytes": 11357,
+    "collected_at": "2026-12-27T09:33:05Z",
+    "member": "",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "url": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/LICENSE"
+  },
+  "naptha/tesseract.js-core": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T09:33:05Z",
+    "license": "Apache-2.0",
+    "member": "package/LICENSE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+    "version": "7.0.0"
+  },
+  "nodejs/node": {
+    "bytes": 157064,
+    "collected_at": "2026-12-27T04:22:53Z",
+    "sha256": "6eb9747951dff4c963517ff49d05a77dddff2216f9bdf13691d6347d3479736e",
+    "url": "https://raw.githubusercontent.com/nodejs/node/main/LICENSE"
+  },
+  "omgovich/colord": {
+    "bytes": 1083,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE.md",
+    "sha256": "7613d4594ee8b6163926af3435dae61c9e3d5a27cd137bd76a543ba40002d8fc",
+    "url": "https://registry.npmjs.org/colord/-/colord-2.14.1.tgz",
+    "version": "2.14.1"
+  },
+  "openai/whisper": {
+    "bytes": 1063,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+    "url": "https://raw.githubusercontent.com/openai/whisper/86098128c0b4f24f0e2aa2994de830614b474227/LICENSE"
+  },
+  "oschwartz10612/poppler-windows": {
+    "bytes": 1070,
+    "collected_at": "2026-12-27T04:23:06Z",
+    "sha256": "2f5745be180172620e42fe7ce2d3c4808764d4876bd3baa7591ceea171ca778b",
+    "url": "https://raw.githubusercontent.com/oschwartz10612/poppler-windows/master/LICENSE"
+  },
+  "pdfcpu/pdfcpu": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T04:24:06Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/pdfcpu/pdfcpu/master/LICENSE.txt"
+  },
+  "pillarjs/iconv-lite": {
+    "bytes": 1064,
+    "collected_at": "2026-12-27T05:23:22Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "ac779f7314c74f232ef847ea86e714abe25cf6eeb5cc97b69451b74e2af6492d",
+    "url": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+    "version": "0.7.3"
+  },
+  "privatenumber/tsx": {
+    "bytes": 1088,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "8dded67841a9261a622c739fb61c81785e93765de852828ceeb9403d20a74581",
+    "url": "https://registry.npmjs.org/tsx/-/tsx-4.23.16.tgz",
+    "version": "4.23.16"
+  },
+  "qarmin/czkawka": {
+    "bytes": 906,
+    "collected_at": "2026-12-27T04:57:47Z",
+    "sha256": "356f9ff54e2f6ca7e6f4813cc52231e05e3ddecfcd06f49e32f20d812804d515",
+    "url": "https://raw.githubusercontent.com/qarmin/czkawka/master/czkawka_cli/Cargo.toml"
+  },
+  "qpdf/qpdf": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T04:22:09Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/qpdf/qpdf/main/LICENSE.txt"
+  },
+  "sebhildebrandt/systeminformation": {
+    "bytes": 1093,
+    "collected_at": "2026-12-27T04:23:37Z",
+    "sha256": "6d8a81695f864778d1fa5bb09cf8a8743049ca472b48658b1fff24a4d41300bd",
+    "url": "https://raw.githubusercontent.com/sebhildebrandt/systeminformation/master/LICENSE"
+  },
+  "sharkdp/fd": {
+    "bytes": 1082,
+    "collected_at": "2026-12-27T04:24:03Z",
+    "sha256": "322cfc7aa0c774d0eca3b2610f1d414de3ddbd7d8dd4b9dea941a13a6eb07455",
+    "url": "https://raw.githubusercontent.com/sharkdp/fd/master/LICENSE-MIT"
+  },
+  "sindresorhus/globby": {
+    "bytes": 1117,
+    "collected_at": "2026-12-27T04:57:43Z",
+    "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+    "url": "https://raw.githubusercontent.com/sindresorhus/globby/main/license"
+  },
+  "sindresorhus/p-queue": {
+    "bytes": 1117,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/license",
+    "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+    "url": "https://registry.npmjs.org/p-queue/-/p-queue-10.0.0.tgz",
+    "version": "10.0.0"
+  },
+  "soldair/node-qrcode": {
+    "bytes": 1076,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/license",
+    "sha256": "8df47c6ad9ac2c41eb9b2a72def9908959da0ede8dadd56c7b249c1bdb0c5ce6",
+    "url": "https://registry.npmjs.org/qrcode/-/qrcode-1.5.4.tgz",
+    "version": "1.5.4"
+  },
+  "sql-formatter-org/sql-formatter": {
+    "bytes": 1224,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "0b72626d77e2a6579a7d9e13bf1a28e0d1525dec15f9e12e6fe9f57571b652c1",
+    "url": "https://registry.npmjs.org/sql-formatter/-/sql-formatter-15.10.1.tgz",
+    "version": "15.10.1"
+  },
+  "steambap/png-to-ico": {
+    "bytes": 1074,
+    "collected_at": "2026-12-27T05:23:23Z",
+    "license": "MIT",
+    "member": "package/LICENSE",
+    "sha256": "892e149cd6f8cb37d14687988d0a85398961c0d4a680a2f8d9ee353651a6b037",
+    "url": "https://registry.npmjs.org/png-to-ico/-/png-to-ico-3.0.2.tgz",
+    "version": "3.0.2"
+  },
+  "tauri-apps/tauri": {
+    "bytes": 1090,
+    "collected_at": "2026-12-27T04:23:28Z",
+    "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+    "url": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/LICENSE-MIT"
+  },
+  "tesseract-ocr/tessdata_best": {
+    "bytes": 10173,
+    "collected_at": "2026-12-27T09:33:05Z",
+    "member": "",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e9f15884bc503cf905c8a1dbbc9cb14458152628/LICENSE"
+  },
+  "tesseract-ocr/tesseract": {
+    "bytes": 11358,
+    "collected_at": "2026-12-27T04:21:12Z",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tesseract/main/LICENSE"
+  },
+  "thejoshwolfe/yauzl": {
+    "bytes": 1077,
+    "collected_at": "2026-12-27T04:23:35Z",
+    "sha256": "b303783d5eb7ca50b853ffa5f145e4e7998fab339831d848f507ca6cd970577a",
+    "url": "https://raw.githubusercontent.com/thejoshwolfe/yauzl/master/LICENSE"
+  },
+  "thejoshwolfe/yazl": {
+    "bytes": 1077,
+    "collected_at": "2026-12-27T04:24:14Z",
+    "sha256": "b303783d5eb7ca50b853ffa5f145e4e7998fab339831d848f507ca6cd970577a",
+    "url": "https://raw.githubusercontent.com/thejoshwolfe/yazl/master/LICENSE"
+  },
+  "vitejs/vite": {
+    "bytes": 1101,
+    "collected_at": "2026-12-27T04:22:51Z",
+    "sha256": "692057af3d664cbb79ac38293eb50aa3c4987f8182e2a440136e59e08f1b4a54",
+    "url": "https://raw.githubusercontent.com/vitejs/vite/main/LICENSE"
+  },
+  "xiph/rnnoise": {
+    "bytes": 1612,
+    "collected_at": "2026-12-27T10:20:55Z",
+    "member": "",
+    "sha256": "45d37ca1cdb278c088e1aa85e0e65ca3a534ed86a28dcc96ca16810248a61d35",
+    "url": "https://raw.githubusercontent.com/xiph/rnnoise/372f7b4b76cde4ca1ec4605353dd17898a99de38/COPYING"
+  },
+  "xuebinqin/U-2-Net": {
+    "bytes": 11357,
+    "collected_at": "2026-12-27T10:58:41Z",
+    "member": "",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "url": "https://raw.githubusercontent.com/xuebinqin/U-2-Net/ac7e1c817ecab7c7dff5ce6b1abba61cd213ff29/LICENSE"
+  },
+  "zh-lx/pinyin-pro": {
+    "bytes": 1070,
+    "collected_at": "2026-12-27T04:22:54Z",
+    "sha256": "824f6069c5a59b0c1650d0fb9f8d091866c6019eb761c8e658dfc03f001eabd2",
+    "url": "https://raw.githubusercontent.com/zh-lx/pinyin-pro/main/LICENSE"
+  }
+}

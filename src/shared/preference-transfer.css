@@ -1,0 +1,22 @@
+.pref-transfer{border-top:1px solid var(--line);padding:14px 0}
+.pref-transfer strong{font-size:14px;font-weight:600;line-height:1.5}
+.pref-transfer p,.pref-transfer .pref-transfer-note{margin:3px 0 0;font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.pref-transfer .pref-transfer-note{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.pref-transfer .pref-transfer-note[role=alert]{color:var(--error,#aa4734)}
+.pref-transfer-line,.pref-transfer-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pref-transfer-actions{gap:8px;justify-content:flex-end}
+.pref-transfer .pref-review{margin-top:9px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);scroll-margin:14px}
+.pref-transfer .pref-review:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pref-transfer .pref-review label{display:flex;align-items:center;gap:9px;font-size:13px;min-height:37px;color:var(--text);cursor:pointer}
+.pref-transfer .pref-review input[type=checkbox]{appearance:auto;flex:0 0 16px;accent-color:var(--accent);width:16px;height:16px;min-height:0;padding:0;margin:0}
+.pref-transfer .pref-review input[type=checkbox]::before{content:none}
+.pref-transfer .pref-review input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;box-shadow:none}
+.pref-transfer .pref-review label:has(input:disabled){color:var(--muted);cursor:default}
+.pref-review .pref-review-names{margin:0 0 4px 25px;max-height:108px;overflow:auto;line-height:1.8}
+.pref-review .pref-transfer-actions{margin-top:8px}
+.pref .pref-transfer-line{gap:0}
+.pref .pref-transfer-line strong{font-weight:500}
+.pref .pref-transfer-line p{margin:1px 0 0}
+.pref .pref-transfer-line .link{padding:0;font-size:13px;min-height:44px;min-width:42px}
+.pref .pref-transfer-line .pref-transfer-actions{margin-left:auto;gap:2px}
+.pref .pref-review label{min-height:44px}

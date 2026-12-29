@@ -1,0 +1,520 @@
+{
+  "BurntSushi/ripgrep": {
+    "collected_at": "2026-12-27T04:19:03Z",
+    "latest_release": "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0",
+    "selected_assets": {
+      "ripgrep-16.0.0-aarch64-pc-windows-msvc.zip": "1.6 MB",
+      "ripgrep-16.0.0-i686-pc-windows-msvc.zip": "1.56 MB",
+      "ripgrep-16.0.0-x86_64-pc-windows-gnu.zip": "1.77 MB",
+      "ripgrep-16.0.0-x86_64-pc-windows-msvc.zip": "1.7 MB"
+    }
+  },
+  "CorentinTh/it-tools": {
+    "collected_at": "2026-12-27T04:18:48Z",
+    "latest_release": "https://github.com/CorentinTh/it-tools/releases/tag/v2024.10.22-7ca5933",
+    "selected_assets": {
+      "it-tools-2024.10.22-7ca5933.zip": "3.88 MB"
+    }
+  },
+  "DevToys-app/DevToys": {
+    "collected_at": "2026-12-27T04:18:48Z",
+    "latest_release": "https://github.com/DevToys-app/DevToys/releases/tag/v1.0.13.0",
+    "selected_assets": {
+      "64360VelerSoftware.DevToys_1.0.13.0_neutral_._j80j2txgjg9dj.msixbundle": "159 MB"
+    }
+  },
+  "FFmpeg/FFmpeg": {
+    "latest_release": null
+  },
+  "Flow-Launcher/Flow.Launcher": {
+    "collected_at": "2026-12-27T04:18:51Z",
+    "latest_release": "https://github.com/Flow-Launcher/Flow.Launcher/releases/tag/v2.1.4",
+    "selected_assets": {
+      "Flow-Launcher-Portable.zip": "196 MB",
+      "Flow-Launcher-Setup.exe": "97.1 MB",
+      "FlowLauncher-2.1.4-full.nupkg": "97.1 MB"
+    }
+  },
+  "ImageMagick/ImageMagick": {
+    "collected_at": "2026-12-27T04:18:54Z",
+    "latest_release": "https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-39",
+    "selected_assets": {
+      "ImageMagick-7.1.2-39-Q16-HDRI-x64-dll.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q16-HDRI-x64-dll.exe": "22.2 MB",
+      "ImageMagick-7.1.2-39-Q16-HDRI-x64-static.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q16-HDRI-x64-static.exe": "18.9 MB",
+      "ImageMagick-7.1.2-39-Q16-HDRI-x86-dll.exe": "20.2 MB",
+      "ImageMagick-7.1.2-39-Q16-HDRI-x86-static.exe": "17.2 MB",
+      "ImageMagick-7.1.2-39-Q16-x64-dll.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q16-x64-dll.exe": "22.1 MB",
+      "ImageMagick-7.1.2-39-Q16-x64-static.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q16-x64-static.exe": "18.9 MB",
+      "ImageMagick-7.1.2-39-Q16-x86-dll.exe": "20.2 MB",
+      "ImageMagick-7.1.2-39-Q16-x86-static.exe": "17.2 MB",
+      "ImageMagick-7.1.2-39-Q8-x64-dll.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q8-x64-dll.exe": "22.1 MB",
+      "ImageMagick-7.1.2-39-Q8-x64-static.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-Q8-x64-static.exe": "18.9 MB",
+      "ImageMagick-7.1.2-39-Q8-x86-dll.exe": "20.2 MB",
+      "ImageMagick-7.1.2-39-Q8-x86-static.exe": "17.2 MB",
+      "ImageMagick-7.1.2-39-Windows.7z": "739 MB",
+      "ImageMagick-7.1.2-39-portable-Q16-HDRI-x64.7z": "11.8 MB",
+      "ImageMagick-7.1.2-39-portable-Q16-HDRI-x64.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-portable-Q16-x64.7z": "11.8 MB",
+      "ImageMagick-7.1.2-39-portable-Q16-x64.cdx.json": "30 KB",
+      "ImageMagick-7.1.2-39-portable-Q8-x64.7z": "11.8 MB",
+      "ImageMagick-7.1.2-39-portable-Q8-x64.cdx.json": "30 KB"
+    }
+  },
+  "PaddlePaddle/PaddleOCR": {
+    "collected_at": "2026-12-27T04:18:59Z",
+    "latest_release": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.8.0",
+    "selected_assets": {}
+  },
+  "Stirling-Tools/Stirling-PDF": {
+    "collected_at": "2026-12-27T04:18:53Z",
+    "latest_release": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.3",
+    "selected_assets": {
+      "Stirling-PDF-server.jar": "249 MB",
+      "Stirling-PDF-windows-x86_64.msi": "244 MB",
+      "Stirling-PDF-with-login.jar": "417 MB",
+      "Stirling-PDF.jar": "331 MB"
+    }
+  },
+  "Tichau/FileConverter": {
+    "collected_at": "2026-12-27T04:18:51Z",
+    "latest_release": "https://github.com/Tichau/FileConverter/releases/tag/v2.2",
+    "selected_assets": {
+      "FileConverter-2.2-x64-setup.msi": "57.7 MB"
+    }
+  },
+  "danielgatis/rembg": {
+    "asset": {
+      "bytes": 4574861,
+      "github_digest": null,
+      "id": 85857953,
+      "local_sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "updated_at": "2022-11-24T19:22:32Z",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx"
+    },
+    "collected_at": "2026-12-27T08:42:32Z",
+    "filename": "u2netp.onnx",
+    "release": "https://github.com/danielgatis/rembg/releases/tag/v0.0.0",
+    "tag": "v0.0.0"
+  },
+  "electron/electron": {
+    "collected_at": "2026-12-27T04:19:04Z",
+    "latest_release": "https://github.com/electron/electron/releases/tag/v45.8.2",
+    "selected_assets": {
+      "chromedriver-v45.8.2-mas-x64.zip": "16.5 MB",
+      "chromedriver-v45.8.2-win32-x64.zip": "30.8 MB",
+      "electron-v45.8.2-mas-x64-dsym-snapshot.zip": "670 KB",
+      "electron-v45.8.2-mas-x64-dsym.tar.xz": "1.22 GB",
+      "electron-v45.8.2-mas-x64-symbols.zip": "140 MB",
+      "electron-v45.8.2-mas-x64.zip": "119 MB",
+      "electron-v45.8.2-win32-x64-pdb.zip": "1.97 GB",
+      "electron-v45.8.2-win32-x64-symbols.zip": "58.4 MB",
+      "electron-v45.8.2-win32-x64-toolchain-profile.zip": "77.6 KB",
+      "electron-v45.8.2-win32-x64.zip": "151 MB",
+      "ffmpeg-v45.8.2-mas-x64.zip": "627 KB",
+      "ffmpeg-v45.8.2-win32-x64.zip": "762 KB",
+      "hunspell_dictionaries.zip": "32.6 MB",
+      "libcxx_headers.zip": "2.67 MB",
+      "libcxxabi_headers.zip": "9.44 KB",
+      "mksnapshot-v45.8.2-mas-x64.zip": "80.1 MB",
+      "mksnapshot-v45.8.2-win32-x64.zip": "103 MB",
+      "xcache-v45.8.2-win32-x64.zip": "18.4 MB"
+    }
+  },
+  "ggml-org/whisper.cpp": {
+    "collected_at": "2026-12-27T04:19:01Z",
+    "latest_release": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6",
+    "selected_assets": {}
+  },
+  "jgm/pandoc": {
+    "collected_at": "2026-12-27T04:19:00Z",
+    "latest_release": "https://github.com/jgm/pandoc/releases/tag/3.15",
+    "selected_assets": {
+      "pandoc-3.15-wasm.zip": "18 MB",
+      "pandoc-3.15-windows-x86_64.msi": "43.8 MB",
+      "pandoc-3.15-windows-x86_64.zip": "44.1 MB"
+    }
+  },
+  "jitsi/rnnoise-wasm": {
+    "collected_at": "2026-12-27T10:21:10Z",
+    "emscripten": "3.1.14",
+    "git_head": "cb529a59a8478fe604e57986fc96afdaecfa6fb7",
+    "model": {
+      "bytes": 22270507,
+      "id": "0b50c45",
+      "matched_arrays": {
+        "conv1_bias": {
+          "bytes": 512,
+          "offset": 120538,
+          "sha256": "73b5dc5bb2c8179ddda823c38fdb203a71aadc838c2fdd4888211a76ce1d69d6"
+        },
+        "conv1_weights_float": {
+          "bytes": 99840,
+          "offset": 20682,
+          "sha256": "b8bd3ebd6c986243818899cf565a8e0b27c2e27094d33f5f33b8c46489b38832"
+        },
+        "conv2_bias": {
+          "bytes": 1536,
+          "offset": 271653,
+          "sha256": "057d22d2e15215c50620189b16e51d8624d462cbfe569eb4274ad30dae49663b"
+        },
+        "conv2_scale": {
+          "bytes": 1536,
+          "offset": 270101,
+          "sha256": "feed91f317c6fc9150b0ad9740d5729dccda9a6c38277ecf8bf576b72c0427ee"
+        },
+        "conv2_subias": {
+          "bytes": 1536,
+          "offset": 268549,
+          "sha256": "7dc5ad48bab19ae37113a14018443675c2df2facdf0b8a7786a40e4c58523dbc"
+        },
+        "conv2_weights_int8": {
+          "bytes": 147456,
+          "offset": 121077,
+          "sha256": "136c965fb51309db837a52d2bc2f7bbfc32f591ceb92e12d296c9ead70cfc8ed"
+        },
+        "dense_out_bias": {
+          "bytes": 128,
+          "offset": 1418875,
+          "sha256": "c4e406d9a0f6119706c6558f9eefda337fc9c5e239f6d639dabcb4baddd32b35"
+        },
+        "dense_out_weights_float": {
+          "bytes": 49152,
+          "offset": 1369707,
+          "sha256": "d517cd8448eee494a3c76335a69a3e1e726a6778da96bee2106ab202db257547"
+        },
+        "gru1_input_bias": {
+          "bytes": 4608,
+          "offset": 448998,
+          "sha256": "4f87020c7b4a8745ef75cab02ff9f3b01d8f1a6d2ab7d3aad4e7b5a68a62258c"
+        },
+        "gru1_input_scale": {
+          "bytes": 4608,
+          "offset": 444374,
+          "sha256": "c2d6755dff9dd836cd6a81b0e596cec30ab5b253b524adf6ec3904424484d298"
+        },
+        "gru1_input_subias": {
+          "bytes": 4608,
+          "offset": 439741,
+          "sha256": "4be29875d0a1d394fcdaf607802b993d443a90c998836776e14c053a7b8a11e2"
+        },
+        "gru1_input_weights_idx": {
+          "bytes": 19008,
+          "offset": 420708,
+          "sha256": "ae0a5169b56ad8b4a812d8334688a4f840c345e634b3250a49c08f39d824f93b"
+        },
+        "gru1_input_weights_int8": {
+          "bytes": 147456,
+          "offset": 273221,
+          "sha256": "e3b5a4dcdd33bcf376c55b1f4836b4e26f43dfb653c0693a0170349ad559a706"
+        },
+        "gru1_recurrent_bias": {
+          "bytes": 4608,
+          "offset": 634074,
+          "sha256": "291719e333675044de3b574f773e7c05d95654f5a22575754e997d66af745164"
+        },
+        "gru1_recurrent_scale": {
+          "bytes": 4608,
+          "offset": 629439,
+          "sha256": "54bf865f769978c5560110003aa9fc53283a43f4a719b5394a975e82dd1a12c5"
+        },
+        "gru1_recurrent_subias": {
+          "bytes": 4608,
+          "offset": 624803,
+          "sha256": "3303347283759d526ff48f403b33126227cb1646024adc4883c7ad0bff8fd470"
+        },
+        "gru1_recurrent_weights_diag": {
+          "bytes": 4608,
+          "offset": 453638,
+          "sha256": "88552edb3714be29dc0764a84fd18dac9667ae38ae62f3f75c319d795f675e8b"
+        },
+        "gru1_recurrent_weights_idx": {
+          "bytes": 19008,
+          "offset": 605766,
+          "sha256": "217cf7ce19221bcb344d4e8b7170891cbec04074d5ce4bf3a377848bae0ab506"
+        },
+        "gru1_recurrent_weights_int8": {
+          "bytes": 147456,
+          "offset": 458278,
+          "sha256": "ed8500ef720bb96ba5beaabc0a4273e08da5bce42cb480d2aed4d3b221de44ec"
+        },
+        "gru2_input_bias": {
+          "bytes": 4608,
+          "offset": 814491,
+          "sha256": "278b5c16d2caa395b0a588ecba3ed38f880ab39110bd0ead0fad251d50af7cbd"
+        },
+        "gru2_input_scale": {
+          "bytes": 4608,
+          "offset": 809867,
+          "sha256": "5e493e0b3e85b01c472ee8a9ff8e01eff6e31cebe4b3ad783e7daac10a8361bf"
+        },
+        "gru2_input_subias": {
+          "bytes": 4608,
+          "offset": 805234,
+          "sha256": "ec979245a3263f71e7ae8c3b07e840c24d0531f69a801f6bc6d3a5afe1b11ffd"
+        },
+        "gru2_input_weights_idx": {
+          "bytes": 19008,
+          "offset": 786201,
+          "sha256": "820ac7aba0b24cd4c99ea11d146d98709c68d2401322022cbb90f99d26666491"
+        },
+        "gru2_input_weights_int8": {
+          "bytes": 147456,
+          "offset": 638714,
+          "sha256": "4585a9c4bc8a2e0dd6ce28811f2278632a954a1f9fc267064888d41dede2028c"
+        },
+        "gru2_recurrent_bias": {
+          "bytes": 4608,
+          "offset": 999567,
+          "sha256": "34b7429c526603418be69461a9c2e6cb2c1a8ac0dd589b3aecb0268af33f9c7c"
+        },
+        "gru2_recurrent_scale": {
+          "bytes": 4608,
+          "offset": 994932,
+          "sha256": "ab6d708cc9dcb200b4d1060cdb4dff82801b4075cb8252def500a75f4bccc874"
+        },
+        "gru2_recurrent_subias": {
+          "bytes": 4608,
+          "offset": 990296,
+          "sha256": "a716e76185b8b5f368718b36526c0cde8fe0ff1e387d37f014490fc0455c7192"
+        },
+        "gru2_recurrent_weights_diag": {
+          "bytes": 4608,
+          "offset": 819131,
+          "sha256": "80d9f2d4a0177547fbb10014348f8114b3284da91e2afc51d8cd25e978d9325d"
+        },
+        "gru2_recurrent_weights_idx": {
+          "bytes": 19008,
+          "offset": 971259,
+          "sha256": "3dff3c9a05ca7447c462b50e0bd4400edef26110b51d222c6da3b3e898acfd38"
+        },
+        "gru2_recurrent_weights_int8": {
+          "bytes": 147456,
+          "offset": 823771,
+          "sha256": "a8db4e6718c238237b426f04188f8855a627725b0499da8c1bc0f9a87e572d1b"
+        },
+        "gru3_input_bias": {
+          "bytes": 4608,
+          "offset": 1179987,
+          "sha256": "62a958ee5e19ed410609369a115dd25cae4cad092c72bf5a9e009b70a0383d22"
+        },
+        "gru3_input_scale": {
+          "bytes": 4608,
+          "offset": 1175363,
+          "sha256": "7e72606eb4f7074afd88337ff6fee91919267c79a2fa45cde96d285171265db8"
+        },
+        "gru3_input_subias": {
+          "bytes": 4608,
+          "offset": 1170729,
+          "sha256": "b0050755751ba29d6fe155cda782bf89cde23fdc3313708d696b5d6ec8710bbb"
+        },
+        "gru3_input_weights_idx": {
+          "bytes": 19008,
+          "offset": 1151695,
+          "sha256": "0a2b4308c5a1ce1185db599af6f655ce7232f7b0ca5eb6b2742598fb2e1e9245"
+        },
+        "gru3_input_weights_int8": {
+          "bytes": 147456,
+          "offset": 1004207,
+          "sha256": "f529b46d18c129842b74d18ae6e8225b3d1f04d4ad97fd72593a286415dd2cb0"
+        },
+        "gru3_recurrent_bias": {
+          "bytes": 4608,
+          "offset": 1365066,
+          "sha256": "2320f6975f355a62fd204a2e95a9bb17ae5c3285e016811e011c80dd9f206c87"
+        },
+        "gru3_recurrent_scale": {
+          "bytes": 4608,
+          "offset": 1360430,
+          "sha256": "cde0239359714f4d9334f867247214eae92f2b3a24cecef80a8f4f6e638acf3d"
+        },
+        "gru3_recurrent_subias": {
+          "bytes": 4608,
+          "offset": 1355793,
+          "sha256": "b237edae64d9115c9ec2d05e1559bfcb3d9ce8c1bfa5bb9562fad472a7a8b32d"
+        },
+        "gru3_recurrent_weights_diag": {
+          "bytes": 4608,
+          "offset": 1184627,
+          "sha256": "dc1c5cea2c14d4a9b14918ee3b1f9826c1320723b8f98eebc6383ea2e5db8b7e"
+        },
+        "gru3_recurrent_weights_idx": {
+          "bytes": 19008,
+          "offset": 1336755,
+          "sha256": "5f49fadb8444d45d521d2b8a333dc3c891a7f4d448115541ff7925053852adef"
+        },
+        "gru3_recurrent_weights_int8": {
+          "bytes": 147456,
+          "offset": 1189267,
+          "sha256": "b9322fd58baffd716c494f1cee5f621888f803c2b1c70fedec17df4473a614af"
+        },
+        "vad_dense_bias": {
+          "bytes": 4,
+          "offset": 1420587,
+          "sha256": "94e94f1fc789b847b1d89337a7ce3822a2cdfb583f6b60fe5794bc01696210d6"
+        },
+        "vad_dense_weights_float": {
+          "bytes": 1536,
+          "offset": 1419035,
+          "sha256": "28e62fabe70ceec56cbd233ddcd89b308fdea7309b8d77c550950f15d588d41d"
+        }
+      },
+      "members": [
+        "models/rnnoise8Za_25.pth",
+        "src/rnnoise_data.c",
+        "src/rnnoise_data.h",
+        "src/rnnoise_data_little.c",
+        "src/rnnoise_data_little.h"
+      ],
+      "rnnoise_data_c_sha256": "522b6a64fded05bf85e58c06206eafe57ce7d94f3af58c725b17628b481d7890",
+      "sha256": "4ac81c5c0884ec4bd5907026aaae16209b7b76cd9d7f71af582094a2f98f4b43",
+      "unused_float_alternatives": [
+        "conv2_weights_float",
+        "gru1_input_weights_float",
+        "gru1_recurrent_weights_float",
+        "gru2_input_weights_float",
+        "gru2_recurrent_weights_float",
+        "gru3_input_weights_float",
+        "gru3_recurrent_weights_float"
+      ],
+      "url": "https://media.xiph.org/rnnoise/models/rnnoise_data-0b50c45.tar.gz"
+    },
+    "rnnoise_commit": "372f7b4b76cde4ca1ec4605353dd17898a99de38",
+    "source": "https://github.com/jitsi/rnnoise-wasm/tree/cb529a59a8478fe604e57986fc96afdaecfa6fb7",
+    "sync_sha256": "05a553f523d59502d133a6d05dbf1878137c9e7bcff06edf5561f7001b62f95f",
+    "sync_url": "https://raw.githubusercontent.com/jitsi/rnnoise-wasm/cb529a59a8478fe604e57986fc96afdaecfa6fb7/dist/rnnoise-sync.js",
+    "wasm_bytes": 1440118,
+    "wasm_sha256": "4f513a50613de74378331237886138eab52fa2650e8b1a41eb587d932d9b8850"
+  },
+  "libvips/libvips": {
+    "collected_at": "2026-12-27T04:19:06Z",
+    "latest_release": "https://github.com/libvips/libvips/releases/tag/v8.19.0",
+    "selected_assets": {}
+  },
+  "microsoft/PowerToys": {
+    "collected_at": "2026-12-27T04:18:47Z",
+    "latest_release": "https://github.com/microsoft/PowerToys/releases/tag/v0.103.3551",
+    "selected_assets": {
+      "GroupPolicyObjectFiles-0.103.3551.0.zip": "8.79 KB",
+      "PowerToysSetup-0.103.3551.0-x64.exe": "301 MB",
+      "PowerToysUserSetup-0.103.3551.0-x64.exe": "301 MB",
+      "symbols-x64.zip": "389 MB"
+    }
+  },
+  "microsoft/onnxruntime": {
+    "asset": {
+      "bytes": 96945131,
+      "github_digest": "sha256:aaa1d04fcf86bd31e84b90bc0cbde80e632bd0720dcc5d8ba05c4fe45c09d127",
+      "id": 743055640,
+      "updated_at": "2026-11-13T09:26:59Z",
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-win-x64-1.32.0.zip"
+    },
+    "collected_at": "2026-12-27T08:42:32Z",
+    "filename": "onnxruntime-win-x64-1.32.0.zip",
+    "release": "https://github.com/microsoft/onnxruntime/releases/tag/v1.32.0",
+    "tag": "v1.32.0"
+  },
+  "naptha/tessdata": {
+    "collected_at": "2026-12-27T09:35:37Z",
+    "files": {
+      "4.0.0_best_int/chi_sim.traineddata.gz": "7defede2087a726a0f01a8f9b3b9c092c12160cc",
+      "4.0.0_best_int/eng.traineddata.gz": "730a6a59010b9440e38dd85f9fe6b6bf0637e6eb"
+    },
+    "git_head": "b86746569320a6103cea84cc2b8d9ee74f0f45d3",
+    "source": "https://api.github.com/repos/naptha/tessdata/git/trees/b86746569320a6103cea84cc2b8d9ee74f0f45d3?recursive=1",
+    "submodules": {
+      "tesseract-ocr/tessdata": "277725be3b123d384af6f1ce237fc274421e502b",
+      "tesseract-ocr/tessdata_best": "e9f15884bc503cf905c8a1dbbc9cb14458152628",
+      "tesseract-ocr/tessdata_fast": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473"
+    }
+  },
+  "naptha/tesseract.js-core": {
+    "collected_at": "2026-12-27T09:35:39Z",
+    "files": {
+      "tesseract-core-simd-lstm.js": "772264069a88241336d0919b5041f12bc83a98de",
+      "tesseract-core-simd-lstm.wasm": "d32a8b0d49cf2b831f8352e956e68bda8022500f"
+    },
+    "git_head": "acffef2b66eb44a31df297e11d905f4b39001068",
+    "source": "https://api.github.com/repos/naptha/tesseract.js-core/git/trees/acffef2b66eb44a31df297e11d905f4b39001068?recursive=1",
+    "submodules": {
+      "third_party/giflib": "fa37672085ce4b3d62c51627ab3c8cf2dda8009a",
+      "third_party/leptonica": "4af068b56a9674da915debea4ed7e1b9885b17e8",
+      "third_party/libjpeg": "6c0fcb8ddee365e7abc4d332662b06900612e923",
+      "third_party/libpng": "a37d4836519517bdce6cb9d956092321eca3e73b",
+      "third_party/libtiff": "b51bb157123264e26d34c09cc673d213aea61fc7",
+      "third_party/libwebp": "20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c",
+      "third_party/openlibm": "ae2d91698508701c83cab83714d42a1146dccf85",
+      "third_party/tesseract": "2a9c1c49c360462733c386d2a44fcd22c4e21411",
+      "third_party/zlib": "21767c654d31d2dccdde4330529775c6c5fd5389"
+    }
+  },
+  "oschwartz10612/poppler-windows": {
+    "collected_at": "2026-12-27T04:26:11Z",
+    "latest_release": "https://github.com/oschwartz10612/poppler-windows/releases/tag/v26.09.0-0",
+    "selected_assets": {
+      "Release-26.09.0-0.zip": "41.7 MB"
+    }
+  },
+  "pdfcpu/pdfcpu": {
+    "collected_at": "2026-12-27T04:18:58Z",
+    "latest_release": "https://github.com/pdfcpu/pdfcpu/releases/tag/v0.16.4",
+    "selected_assets": {
+      "pdfcpu_0.16.4_Windows_i386.zip": "6.53 MB",
+      "pdfcpu_0.16.4_Windows_i386.zip.sbom.json": "13.3 KB",
+      "pdfcpu_0.16.4_Windows_x86_64.zip": "6.76 MB",
+      "pdfcpu_0.16.4_Windows_x86_64.zip.sbom.json": "13.4 KB"
+    }
+  },
+  "qarmin/czkawka": {
+    "collected_at": "2026-12-27T04:19:06Z",
+    "latest_release": "https://github.com/qarmin/czkawka/releases/tag/12.0.2",
+    "selected_assets": {
+      "deps_windows.bat": "759 Bytes",
+      "windows_czkawka_cli.exe": "46.4 MB",
+      "windows_czkawka_gui_gtk_412.zip": "84.7 MB",
+      "windows_krokiet_on_windows_all_backends.zip": "27.4 MB",
+      "windows_krokiet_on_windows_femtovg_wgpu.exe": "62.5 MB",
+      "windows_krokiet_on_windows_skia_opengl.exe": "63.1 MB",
+      "windows_krokiet_on_windows_skia_vulkan.exe": "65 MB"
+    }
+  },
+  "qpdf/qpdf": {
+    "collected_at": "2026-12-27T04:18:57Z",
+    "latest_release": "https://github.com/qpdf/qpdf/releases/tag/v12.4.4",
+    "selected_assets": {
+      "qpdf-12.4.4-doc.zip": "6.67 MB",
+      "qpdf-12.4.4-mingw32.exe": "9.52 MB",
+      "qpdf-12.4.4-mingw32.zip": "13.8 MB",
+      "qpdf-12.4.4-mingw64.exe": "9.31 MB",
+      "qpdf-12.4.4-mingw64.zip": "13.7 MB",
+      "qpdf-12.4.4-msvc32.exe": "9.58 MB",
+      "qpdf-12.4.4-msvc32.zip": "15.3 MB",
+      "qpdf-12.4.4-msvc64.exe": "11 MB",
+      "qpdf-12.4.4-msvc64.zip": "17.6 MB",
+      "vcpkg.zip": "167 MB"
+    }
+  },
+  "sharkdp/fd": {
+    "collected_at": "2026-12-27T04:19:02Z",
+    "latest_release": "https://github.com/sharkdp/fd/releases/tag/v10.5.2",
+    "selected_assets": {
+      "fd-v10.5.2-aarch64-pc-windows-gnullvm.zip": "1.33 MB",
+      "fd-v10.5.2-aarch64-pc-windows-msvc.zip": "1.32 MB",
+      "fd-v10.5.2-i686-pc-windows-msvc.zip": "1.34 MB",
+      "fd-v10.5.2-x86_64-pc-windows-gnu.zip": "1.43 MB",
+      "fd-v10.5.2-x86_64-pc-windows-msvc.zip": "1.49 MB"
+    }
+  },
+  "tesseract-ocr/tesseract": {
+    "collected_at": "2026-12-27T04:18:55Z",
+    "latest_release": "https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.6",
+    "selected_assets": {
+      "tesseract-ocr-w64-setup-5.5.6.20261219.exe": "19.6 MB"
+    }
+  }
+}

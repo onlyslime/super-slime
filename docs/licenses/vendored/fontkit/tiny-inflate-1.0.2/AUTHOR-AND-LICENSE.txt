@@ -1,0 +1,16 @@
+package/package.json
+{
+  "name": "tiny-inflate",
+  "version": "1.0.2",
+  "author": "Devon Govett <devongovett@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/devongovett/tiny-inflate.git"
+  },
+  "license": "MIT"
+}
+
+package/readme.md
+## License
+
+MIT
