@@ -41,23 +41,40 @@ export function byIds<T extends Item>(ids:string[],tools:T[]):T[]{
   return Array.from(new Set(ids)).flatMap(id=>{const t=byId.get(id);return t?[t]:[]})
 }
 
+const picks=['pdf.merge','image.compress','video.convert','dev.json','image.qrcode','file.rename','document.diff','video.audio']
+export function frequent<T extends Item>(tools:T[],prefs:{favorites:string[];recent:string[]}){
+  return byIds([...prefs.favorites,...prefs.recent,...picks],tools).slice(0,8)
+}
+
 // A file match should be immediately useful. A single PDF can still be opened
 // for merging, but actions that can run on this selection take priority.
-type Candidate=Pick<Tool,'id'|'input'|'minFiles'|'maxFiles'|'extensions'>
+type Candidate=Pick<Tool,'id'|'input'|'minFiles'|'maxFiles'|'extensions'>&{name?:string}
+export function missingFiles(tool:Pick<Tool,'minFiles'>,count:number){
+  return Math.max(0,(tool.minFiles??1)-count)
+}
 export function acceptsFiles(tool:Candidate,items:{folder:boolean;extension:string}[]) {
   if(!items.length||!['folder','files','paths'].includes(tool.input))return false
   if(items.length>(tool.maxFiles??(tool.input==='folder'?1:5000)))return false
   return items.every(it=>it.folder?['folder','paths'].includes(tool.input):tool.input!=='folder'&&(!tool.extensions?.length||tool.extensions.includes(it.extension)))
 }
-export function rankFiles<T extends Candidate>(tools:T[],count:number,extension='',favorites:string[]=[],editors:string[]=[]):T[]{
+export function rankFiles<T extends Candidate>(tools:T[],count:number,extension='',favorites:string[]=[],editors:string[]=[],query=''):T[]{
   const sheet=['csv','tsv','json','xlsx'].includes(extension)
+  const normalize=(value:string)=>value.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+  const term=normalize(query)
   function priority(t:T){
+    // An explicit tool wins. Otherwise "合并" on PDFs should open the PDF
+    // operation, not the generic byte joiner, even during a search.
+    if(term&&(normalize(t.id)===term||t.name&&normalize(t.name)===term))return -100
     const editor=editors.indexOf(t.id)
+    if(term){
+      const generic=editor<0&&t.input!=='folder'&&!t.extensions?.length
+      return (generic?2:0)+(missingFiles(t,count)>0?1:0)
+    }
     if(editor!==-1)return (extension==='csv'||extension==='tsv'?6:-2)+editor-(favorites.includes(t.id)?4:0)
     const specific=t.input==='folder'||!!t.extensions?.length
-    const needsMore=count<(t.minFiles??1)
+    const needsMore=missingFiles(t,count)>0
     const exact=(sheet&&t.id.startsWith('science.'))||t.extensions?.length===1
     return (specific?0:16)+(needsMore?8:0)+(favorites.includes(t.id)?0:4)+(exact?0:2)
   }
-  return tools.slice().sort((a,b)=>priority(a)-priority(b)||order(a,b))
+  return tools.slice().sort((a,b)=>priority(a)-priority(b)||(term?0:order(a,b)))
 }

@@ -1,21 +1,23 @@
 import {useEffect,useMemo,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ChevronRight,ChevronDown,Grid2X2,House,ListChecks,Moon,Search,Settings,Sun,Trash2,Workflow as FlowIcon,X} from 'lucide-react'
-import {readWorkflow,type WorkflowDraft} from '../src/shared/workflow-file.js'
+import {ChevronRight,ChevronDown,FolderOpen,Grid2X2,House,ListChecks,Moon,Search,Settings,Sun,Trash2,Workflow as FlowIcon,X} from 'lucide-react'
+import {readWorkflow} from '../src/shared/workflow-file.js'
+import {useWorkflowEditor,WorkflowResume} from '../src/shared/workflow-editor.js'
 import {Flows,EditFlow,newFlow} from './flows.js'
 import {limit as maxEditorBytes} from './plugins/text/native.js'
 import {editorTools,readDraft} from '../src/shared/text-drop.js'
-import {makeToolSearch} from '../src/shared/search.js'
-import {byIds,catalogGroups,rankFiles,groupTools,type Group} from '../src/shared/catalog.js'
+import type {TextMemory} from '../src/shared/draft-recovery.js'
+import {makeToolSearch,searchOptions} from '../src/shared/search.js'
+import {byIds,catalogGroups,frequent,rankFiles,groupTools,type Group} from '../src/shared/catalog.js'
 import tools,{tokens} from 'super-slime:mobile-tools'
 import {version} from 'super-slime:mobile-index'
-import {Back,Glyph,Empty,Rows,active,JobProgress} from './catalog.js'
+import {Back,Glyph,Empty,FileSummary,Rows,active,JobProgress} from './catalog.js'
 import {cached,purge,importAsset,assetName,cacheGroups,inventory,inspectPast,clearPast,type Asset} from './cache.js'
 import {loadProfile,profileKey,initialOptions,matches,enqueue,type Job,type Input,type Profile} from './model.js'
 import {size,extension,message,save as saveCopy} from './io.js'
 import {PreferenceTransfer} from '../src/shared/preference-transfer.js'
 import {Results} from './result.js'
-import Workspace from './workspace.js'
+import Workspace,{type WorkspaceInput} from './workspace.js'
 import {useShare} from './share.js'
 import Monitor from './monitor.js'
 import type {MobileTool} from './plugin.js'
@@ -99,16 +101,21 @@ function App(){
   const [category,select]=useState<Filter>('all')
   const [drag,setDrag]=useState(false)
   const dragDepth=useRef(0)
-  const [tool,setTool]=useState<Input>()
+  const [tool,setTool]=useState<WorkspaceInput>()
+  const memory=useRef<TextMemory>(null)
   const workflowPicker=useRef<HTMLInputElement>(null)
-  const [draft,editFlow]=useState<WorkflowDraft>()
+  const flowEditor=useWorkflowEditor()
+  const {draft,begin:editFlow}=flowEditor
   const [files,put]=useState<File[]>([])
   const [q,query]=useState('')
+  const [focused,setFocused]=useState(false)
   const [jobs,update]=useState<Job[]>([])
+  const [clearing,setClearing]=useState<string[]>([])
   const [toast,show]=useState('')
   const [expanded,expand]=useState('')
   const [following,system]=useState(()=>matchMedia('(prefers-color-scheme:dark)').matches)
   const content=useRef<HTMLElement>(null),search=useRef<HTMLInputElement>(null),picker=useRef<HTMLInputElement>(null)
+  const appendPicker=useRef<HTMLInputElement>(null)
   const timer=useRef(0),savedScroll=useRef(0)
   const dark=prefs.theme==='dark'||(prefs.theme==='system'&&following)
   useEffect(()=>{
@@ -137,23 +144,38 @@ function App(){
   useEffect(()=>()=>{opening.current++},[page,files,q,tool])
   const open=async(t:MobileTool)=>{
     const current=++opening.current
+    setFocused(false)
     const options=initialOptions(prefs,t)
     savedScroll.current=content.current?.scrollTop||0
     if(t.view==='monitor')remember(t.id)
     if(page==='pick'&&t.input==='text'){
       try{
         const draft=await readDraft(t.id,files,async f=>new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))
-        if(current===opening.current)setTool({tool:t,files:[],text:draft.text,options:{...options,...draft.options}})
+        if(current===opening.current)setTool({tool:t,files:[],text:draft.text,options:{...options,...searchOptions(t,q,draft.options)}})
       }catch(e){if(current===opening.current)notify(message(e))}
       return
     }
-    setTool({tool:t,files:page==='pick'?files:[],text:'',options})
+    setTool({tool:t,files:page==='pick'?files:[],text:'',options:t.flow?options:{...options,...searchOptions(t,q)}})
   }
   const go=(p:Page)=>{
-    setTool(undefined);select('all');setPage(p);query('');put([]);expand('');setDrag(false);dragDepth.current=0
+    flowEditor.pause()
+    setTool(undefined);select('all');setPage(p);query('');setFocused(false);put([]);expand('');setDrag(false);dragDepth.current=0
+    setClearing([])
     content.current?.scrollTo(0,0)
   }
-  const processFiles=(files:File[])=>{if(files.length){go('pick');put(files)}}
+  const processFiles=(files:File[],keepQuery=false)=>{
+    if(!files.length)return
+    if(files.length>64)return notify('一次最多选择 64 个文件，请分批处理')
+    go('pick');put(files)
+    if(keepQuery)query(q)
+  }
+  const addFiles=(next:File[])=>{
+    if(!next.length)return
+    if(page!=='pick')return processFiles(next,page==='home')
+    if(files.length+next.length>64)return notify('一次最多选择 64 个文件，请分批处理')
+    put([...files,...next])
+    content.current?.scrollTo(0,0)
+  }
   const notify=(s:string)=>{
     show(s);clearTimeout(timer.current)
     if(!s)return
@@ -185,11 +207,14 @@ function App(){
     notify(favor?'已取消收藏':'已收藏 '+t.name)
   }
   const back=()=>{
-    if(draft){editFlow(undefined);return true}
+    if(clearing.length){setClearing([]);return true}
+    if(flowEditor.replacement){flowEditor.confirm(undefined);return true}
+    if(draft){flowEditor.pause();return true}
     if(tool){
       setTool(undefined)
       update(items=>items.filter(j=>j.tool.id!=='system.clipboard'))
-      requestAnimationFrame(()=>content.current?.scrollTo(0,savedScroll.current))
+      if(page==='pick'&&!files.length)go('home')
+      else requestAnimationFrame(()=>content.current?.scrollTo(0,page==='pick'&&tool.tool.input==='files'&&tool.files!==files?0:savedScroll.current))
     }else if(q){query('');search.current?.blur()}
     else if(page==='catalog'&&category!=='all'){select('all');content.current?.scrollTo(0,0)}
     else if(page==='manage'||page==='licenses')go('options')
@@ -235,11 +260,23 @@ function App(){
     return id
   }
   const cancel=(j:Job)=>{j.abort.abort();changeJob({...j,status:'cancelled',message:'已取消'})}
+  const reuse=(job:Job,run:boolean)=>{
+    const input={tool:job.tool,files:[...job.files],text:job.text,options:{...job.options}}
+    if(run){
+      try{
+        expand(schedule(input))
+        content.current?.scrollTo(0,0)
+      }catch(e){notify(message(e))}
+    }else{
+      savedScroll.current=content.current?.scrollTop||0
+      setTool({...input,previousError:job.error})
+    }
+  }
   const filtered=useMemo(()=>{
     if(page==='pick'){
       const editors=editorTools(files,maxEditorBytes)
       const matchesFiles=(q.trim()?searchTools(q).filter(t=>!prefs.hidden.includes(t.id)):enabled).filter(t=>t.input==='text'?editors.includes(t.id):matches(t,files))
-      return q.trim()?matchesFiles:rankFiles(matchesFiles,files.length,extension(files[0]?.name||''),prefs.favorites,editors)
+      return rankFiles(matchesFiles,files.length,extension(files[0]?.name||''),prefs.favorites,editors,q)
     }
     if(q.trim())return searchTools(q).filter(t=>page==='manage'||!prefs.hidden.includes(t.id))
     if(page==='catalog'){
@@ -251,7 +288,8 @@ function App(){
   const running=jobs.filter(active).length
   const home=page==='home'&&!q.trim()
   const shared=useShare({home:home&&!tool&&!draft,busy:running>0,receive:processFiles,manual:()=>picker.current?.click(),notify})
-  const rows=(list:MobileTool[])=>list.length?<Rows list={list} open={open} starred={prefs.favorites} toggle={toggle}/>:<Empty>
+  const rows=(list:MobileTool[])=>list.length?<Rows list={list} open={open} starred={prefs.favorites} toggle={toggle} count={files.length}/>:<Empty
+    detail={page==='pick'?'可添加或重选文件，也可以换个关键词':q?'试试工具名、拼音或扩展名，如 .pdf':category==='favorites'?'点工具旁的星标，即可在这里快速打开':category==='recent'?'运行过的工具会出现在这里':undefined}>
     {q||page==='pick'?'没有匹配的工具':category==='favorites'?'暂无收藏':category==='recent'?'暂无记录':'暂无工具'}
   </Empty>
   const grouped=category!=='favorites'&&category!=='recent'
@@ -260,16 +298,18 @@ function App(){
     return <button key={id} aria-pressed={active} onClick={()=>{select(id===category?'all':id);content.current?.scrollTo(0,0)}}>{name}</button>
   }
   const launch=home&&!shared
+  const shortcuts=launch&&focused?frequent(enabled,prefs):[]
+  const canDrop=page==='home'&&!shared||page==='pick'
   return <>
-    {draft?<EditFlow initial={draft} tools={enabled} prefs={prefs} notify={notify} back={back} save={flow=>{
-      edit({flows:[flow,...prefs.flows.filter(f=>f.id!==flow.id)]});editFlow(undefined);notify('工作流已保存')
+    {draft?<EditFlow editor={flowEditor} tools={enabled} prefs={prefs} notify={notify} back={back} save={flow=>{
+      edit({flows:[flow,...prefs.flows.filter(f=>f.id!==flow.id)]});flowEditor.finish();notify('工作流已保存')
     }}/>:tool?.tool.view==='monitor'?<Monitor title={tool.tool.name} favorite={prefs.favorites.includes(tool.tool.id)} toggle={()=>toggle(tool.tool)} back={back} notify={notify}/>:
-    tool?<Workspace initial={tool} profile={prefs} settings={edit} jobs={jobs} favorite={()=>toggle(tool.tool)} back={back} schedule={schedule} cancel={cancel} notify={notify} processFiles={processFiles}/>:
+    tool?<Workspace initial={tool} memory={memory} profile={prefs} settings={edit} jobs={jobs} favorite={()=>toggle(tool.tool)} back={back} schedule={schedule} cancel={cancel} notify={notify} processFiles={processFiles} updateSelection={page==='pick'?put:undefined}/>:
     <div className={'frame'+(drag?' dropping':'')}
-      onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect=home&&!shared?'copy':'none'}}
-      onDragEnter={e=>{if(home&&!shared&&e.dataTransfer.types.includes('Files')){e.preventDefault();dragDepth.current++;setDrag(true)}}}
+      onDragOver={e=>{e.preventDefault();e.dataTransfer.dropEffect=canDrop?'copy':'none'}}
+      onDragEnter={e=>{if(canDrop&&e.dataTransfer.types.includes('Files')){e.preventDefault();dragDepth.current++;setDrag(true)}}}
       onDragLeave={()=>{if(--dragDepth.current<=0){dragDepth.current=0;setDrag(false)}}}
-      onDrop={e=>{e.preventDefault();dragDepth.current=0;setDrag(false);if(home&&!shared)processFiles(Array.from(e.dataTransfer.files))}}>
+      onDrop={e=>{e.preventDefault();dragDepth.current=0;setDrag(false);if(canDrop)addFiles(Array.from(e.dataTransfer.files))}}>
       {page==='home'?<header className="titlebar brandbar">
         <div className="brand">super-slime</div><span className="space"/>
         <button className="icon" aria-label="切换明暗" onClick={()=>edit({theme:dark?'light':'dark'})}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>
@@ -285,42 +325,74 @@ function App(){
           <button className="link" aria-label="导入工作流" onClick={()=>workflowPicker.current?.click()}>导入</button>
           <button className="link" aria-label="新建工作流" onClick={()=>editFlow(newFlow())}>新建</button>
         </>}
-        {page==='tasks'&&<button className="link" disabled={!jobs.some(j=>!active(j))} onClick={()=>update(list=>list.filter(active))}>清空已结束</button>}
-        {page==='pick'&&<button className="link" onClick={()=>picker.current?.click()}>重选</button>}
+        {page==='tasks'&&!clearing.length&&<button className="link" disabled={!jobs.some(j=>!active(j))} onClick={()=>{
+          setClearing(jobs.filter(j=>!active(j)).map(j=>j.id))
+          content.current?.scrollTo(0,0)
+        }}>清空已结束</button>}
+        {page==='pick'&&<>
+          <input type="file" aria-label="追加待处理文件" hidden multiple ref={appendPicker} onChange={e=>{addFiles(Array.from(e.currentTarget.files??[]));e.currentTarget.value=''}}/>
+          <button className="link" onClick={()=>appendPicker.current?.click()}>添加文件</button>
+          <button className="link" onClick={()=>picker.current?.click()}>重选</button>
+        </>}
       </header>}
-      <main ref={content} className={'content'+(launch?' landing':'')}>
+      <main ref={content} className={'content'+(launch?' landing':'')+(shortcuts.length?' suggesting':'')}
+        onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
         {launch&&<button type="button" className="hero" onClick={()=>picker.current?.click()} aria-label="选择文件" title="选择文件">
           <img src={logo} alt="super-slime" draggable={false}/>
         </button>}
-        {['home','catalog','pick','manage'].includes(page)&&<label className="search"><Search size={18} strokeWidth={1.8}/>
+        {['home','catalog','pick','manage'].includes(page)&&<div className="search" onClick={e=>{if(e.target===e.currentTarget)search.current?.focus()}}><Search size={18} strokeWidth={1.8}/>
           <input aria-label="搜索工具" type="search" ref={search} autoComplete="off" value={q} spellCheck={false}
+            placeholder={page==='pick'?'筛选匹配的工具':focused?'搜索工具名、拼音或扩展名':undefined}
+            onFocus={()=>setFocused(true)}
             onChange={e=>{query(e.target.value);content.current?.scrollTo(0,0)}}
             onKeyDown={e=>{if(e.key==='Enter'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.nativeEvent.isComposing&&e.keyCode!==229&&q.trim()&&page!=='manage'&&filtered.length){e.preventDefault();open(filtered[0])}}}/>
-          {q&&<button aria-label="清空搜索" onClick={()=>{query('');search.current?.blur()}}><X size={16}/></button>}
-        </label>}
-        <input type="file" aria-label="选择待处理文件" hidden multiple ref={picker} onChange={e=>{processFiles(Array.from(e.currentTarget.files??[]));e.currentTarget.value=''}}/>
-        {page==='manage'?<section className="panel pref">{filtered.map(t=><label className="pref-row" key={t.id}>{t.name}<input type="checkbox" checked={!prefs.hidden.includes(t.id)} onChange={e=>edit({hidden:e.target.checked?prefs.hidden.filter(i=>i!==t.id):[...prefs.hidden,t.id]})}/></label>)}</section>:
+          {q&&<button aria-label="清空搜索" onClick={()=>{query('');setFocused(false);search.current?.blur()}}><X size={16}/></button>}
+          {page==='home'&&!shared&&<button className="open-files" aria-label="打开文件选择器" onClick={()=>picker.current?.click()}><FolderOpen size={20} strokeWidth={1.8}/></button>}
+        </div>}
+        <input type="file" aria-label="选择待处理文件" hidden multiple ref={picker} onChange={e=>{processFiles(Array.from(e.currentTarget.files??[]),page==='home');e.currentTarget.value=''}}/>
+        {page==='manage'?(filtered.length?<section className="panel pref">{filtered.map(t=><label className="pref-row" key={t.id}>{t.name}<input type="checkbox" checked={!prefs.hidden.includes(t.id)} onChange={e=>edit({hidden:e.target.checked?prefs.hidden.filter(i=>i!==t.id):[...prefs.hidden,t.id]})}/></label>)}</section>:rows(filtered)):
         page==='pick'?<>
-          <div className="line file-summary"><b>{files[0]?.name}</b><small>{files.length>1?files.length+' 项 · ':''}{size(files.reduce((sum,f)=>sum+f.size,0))}</small></div>
+          <FileSummary files={files} update={next=>next.length?put(next):go('home')}/>
           {rows(filtered)}
           {!!q.trim()&&!filtered.length&&<button className="link full" onClick={()=>{setPage('home');put([])}}>搜索全部工具</button>}
         </>:q.trim()?rows(filtered):
-        home?shared:page==='catalog'?<>
+        home?shared??(shortcuts.length>0&&<div className="shortcuts">
+          <div className="line"><h3>常用工具</h3><span className="space"/><button className="link" onClick={()=>go('catalog')}>全部工具</button></div>
+          {rows(shortcuts)}
+        </div>):page==='catalog'?<>
           <div className="chips">
             <div className="scope" role="group" aria-label="工具列表">{chip('all','全部')}{chip('favorites','收藏')}{chip('recent','最近')}</div>
             {grouped&&<div className="groups" role="group" aria-label="按类别筛选">{sections.map(s=>chip(s.id,s.name))}</div>}
           </div>
           {category==='all'&&sections.length?sections.map(s=><section key={s.id} className="tool-section"><h2>{s.name}</h2>{rows(s.tools)}</section>):rows(filtered)}
-        </>:page==='flows'?<Flows prefs={prefs} tools={enabled} edit={editFlow} start={open} update={flows=>edit({flows})} notify={notify}/>:
+        </>:page==='flows'?<>
+          <WorkflowResume editor={flowEditor}/>
+          <Flows prefs={prefs} tools={enabled} edit={editFlow} start={open} update={flows=>edit({flows})} notify={notify}/>
+        </>:
         page==='tasks'?<>
-          {!!jobs.length&&<p className="hint detail">关闭应用前请另存结果。</p>}
+          {clearing.length?<section className="panel" role="group" aria-label="确认清空任务">
+            <h3>清空 {clearing.length} 条已结束的任务？</h3>
+            <p className="hint detail">未另存的结果会丢失。已保存到设备的文件不受影响。</p>
+            <div className="line">
+              <button className="secondary" autoFocus onClick={()=>setClearing([])}>取消</button>
+              <span className="space"/>
+              <button className="secondary error" onClick={()=>{
+                update(list=>list.filter(j=>!clearing.includes(j.id)))
+                if(clearing.includes(expanded))expand('')
+                setClearing([])
+              }}>确认清空</button>
+            </div>
+          </section>:!!jobs.length&&<p className="hint detail">关闭应用前请另存结果。</p>}
           {!jobs.length?<Empty>暂无任务</Empty>:
             jobs.map(j=><article className="panel task" key={j.id}>
-              <button className="task-head" onClick={()=>expand(expanded===j.id?'':j.id)}><Glyph tool={j.tool}/><span><b>{j.tool.name}</b><small>{j.message} · {new Date(j.time).toLocaleTimeString('zh-CN')}</small></span><ChevronDown size={16}/></button>
+              <button className="task-head" aria-expanded={expanded===j.id} onClick={()=>expand(expanded===j.id?'':j.id)}><Glyph tool={j.tool}/><span><b>{j.tool.name}</b><small>{j.message} · {new Date(j.time).toLocaleTimeString('zh-CN')}</small></span><ChevronDown size={16}/></button>
               {active(j)?<JobProgress job={j} cancel={()=>cancel(j)}/>:expanded===j.id&&<>
                 {j.error&&<p className="error">{j.error}</p>}
                 {j.result&&<Results result={j.result} tool={j.tool} notify={notify} continueWith={processFiles}/>}
-                {!prefs.hidden.includes(j.tool.id)&&!j.tool.flow?.steps.some(step=>prefs.hidden.includes(step.id))&&j.tool.id!=='system.clipboard'&&j.tool.id!=='science.doi'&&<button className="link" onClick={()=>expand(schedule({tool:j.tool,files:j.files,text:j.text,options:j.options}))}>重新执行</button>}
+                {!prefs.hidden.includes(j.tool.id)&&!j.tool.flow?.steps.some(step=>prefs.hidden.includes(step.id))&&j.tool.id!=='system.clipboard'&&j.tool.id!=='science.doi'&&<div className="task-actions">
+                  <button className="secondary" onClick={()=>reuse(j,false)}>修改输入</button>
+                  <button className="link" onClick={()=>reuse(j,true)}>重新执行</button>
+                </div>}
               </>}
             </article>)}
         </>:page==='options'?<>

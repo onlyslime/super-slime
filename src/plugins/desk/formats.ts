@@ -56,6 +56,34 @@ function checkDecimal(token: string, value: number) {
   }
 }
 
+// V8 sometimes reports a token and a snippet instead of a position. Do not
+// display the snippet. Only infer missing values outside quoted strings.
+function jsonLocation(text: string, message: string) {
+  const native = /\(line (\d+) column (\d+)\)$/i.exec(message)
+  if (native) return [Number(native[1]), Number(native[2])]
+  const token = /^Unexpected token '([,\]}])'/.exec(message)?.[1]
+  const end = message === 'Unexpected end of JSON input'
+  if (!token && !end) return
+  let line = 1, column = 1, previous = '', quoted = false, escaped = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (!quoted && c === token && (!previous || previous === ',' || previous === ':' || previous === '[' && c !== ']'))
+      return [line, column]
+    if (quoted && !escaped && c === '\\') escaped = true
+    else {
+      if (!escaped && c === '"') quoted = !quoted
+      if (!quoted && !/\s/.test(c)) previous = c
+      escaped = false
+    }
+    if (c === '\r' || c === '\n') {
+      if (c === '\r' && text[i + 1] === '\n') i++
+      line++
+      column = 1
+    } else column++
+  }
+  if (end) return [line, column]
+}
+
 function readJSON(text: string, preserveNumbers: boolean) {
   try {
     return JSON.parse(text, (_key, value: unknown, context?: { source?: string }) => {
@@ -72,8 +100,8 @@ function readJSON(text: string, preserveNumbers: boolean) {
   } catch (error) {
     if (error instanceof RangeError) throw new Error('JSON 嵌套过深，请减少层级')
     if (!(error instanceof SyntaxError)) throw error
-    const location = /line (\d+) column (\d+)/i.exec(error.message)
-    throw new Error(location ? `JSON 第 ${location[1]} 行第 ${location[2]} 列附近有误` : 'JSON 格式有误，请检查引号、逗号和括号')
+    const location = jsonLocation(text,error.message)
+    throw new Error(location ? `JSON 第 ${location[0]} 行第 ${location[1]} 列附近有误` : 'JSON 格式有误，请检查引号、逗号和括号')
   }
 }
 

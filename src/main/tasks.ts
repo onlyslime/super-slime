@@ -69,7 +69,7 @@ export class Tasks {
       return tool
     })
     if(tools.length>1&&tools.some(t=>t.category==='system'||t.id==='science.doi')) throw new Error('此操作需要单独确认，无法加入工作流')
-    for(let i=1;i<tools.length;i++) if(!compatible(tools[i-1],tools[i])) throw new Error('步骤格式不匹配，请检查「'+tools[i].name+'」')
+    for(let i=1;i<tools.length;i++) if(!compatible(tools[i-1],tools[i],job.steps[i-1].options)) throw new Error('步骤格式不匹配，请检查第 '+(i+1)+' 步「'+tools[i].name+'」')
     const task:Task={
       id:randomUUID(),name:job.name?.slice(0,60)||tools[0].name,toolId:tools[0].id,created:Date.now(),
       inputCount:job.files.length,status:'queued',progress:0,logs:[],message:'等待执行',retryable:!['system.windows','science.doi','system.clipboard'].includes(tools[0].id)
@@ -80,10 +80,14 @@ export class Tasks {
     void this.queue.add(()=>this.run(record,tools)).catch(()=>{})
     return task.id
   }
-  retry(id:string) {
+  retryInput(id:string) {
     const record=this.records.get(id)
     if(!record||!record.task.retryable||active(record.task)) throw new Error('请重新打开工具并确认操作')
-    return this.add(structuredClone(record.job))
+    if(record.job.steps.some(s=>this.setup.disabled().includes(s.id)))throw Error('该工具已停用，请先启用')
+    return structuredClone(record.job)
+  }
+  retry(id:string) {
+    return this.add(this.retryInput(id))
   }
   cancel(id:string) {
     const record=this.records.get(id)

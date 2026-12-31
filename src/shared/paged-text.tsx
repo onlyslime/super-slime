@@ -25,8 +25,9 @@ function Pages({total,page,turn,toggle,group='结果'}:{total:number;page:number
 type InputProps=Omit<TextareaHTMLAttributes<HTMLTextAreaElement>,'value'|'onChange'> & {
   value:string
   update:(value:string)=>void
+  jsonError?:string
 }
-export function TextInput({value,update,...props}:InputProps){
+export function TextInput({value,update,jsonError,...props}:InputProps){
   const {page,cuts,part,turn}=usePages(value)
   const [editing,edit]=useState(false)
   const el=useRef<HTMLTextAreaElement>(null)
@@ -59,17 +60,35 @@ export function TextInput({value,update,...props}:InputProps){
     return ()=>node.removeEventListener('beforeinput',bulk)
   },[paged,update])
   const group=props['aria-label']==='输入内容'?'输入':props['aria-label']??'输入'
-  const showAll=()=>{
-    const offset=cuts[page]
-    // textarea normalizes CR and CRLF to LF. The backing document stays intact.
-    const caret=offset?value.slice(0,offset).replace(/\r\n/g,'\n').length:0
-    edit(true)
+  const focusAt=(caret:number)=>{
+    if(paged)edit(true)
     requestAnimationFrame(()=>{
-      el.current?.focus()
-      el.current?.setSelectionRange(caret,caret)
+      const node=el.current
+      if(!node)return
+      node.setSelectionRange(caret,caret)
+      node.focus()
+      node.scrollIntoView({block:'nearest'})
     })
   }
+  // Textareas normalize CR and CRLF to LF. The JSON reader also skips a
+  // leading BOM. Translate the reported position without rewriting the input.
+  const showAll=()=>focusAt(value.slice(0,cuts[page]).replace(/\r\n/g,'\n').length)
+  const location=jsonError&&/JSON 第 (\d+) 行第 (\d+) 列附近有误/.exec(jsonError)
+  const locate=()=>{
+    if(!location)return
+    const text=value.replace(/\r\n?/g,'\n')
+    let start=text.charCodeAt(0)===0xfeff?1:0
+    for(let line=1;line<Number(location[1]);line++){
+      const end=text.indexOf('\n',start)
+      if(end<0)return
+      start=end+1
+    }
+    focusAt(start+Number(location[2])-1)
+  }
   return <>
+    {location&&<button type="button" className="text-location" aria-label="定位错误" onClick={locate}>
+      第 {location[1]} 行第 {location[2]} 列附近有误 <b>定位错误</b>
+    </button>}
     {paged?<Pages total={cuts.length} page={page} turn={turn} toggle={showAll} group={group}/>:editing&&cuts.length>1?
       <div className="text-pager"><span>正在编辑全文</span><button type="button" className="pager-edit" onClick={()=>edit(false)}>分页预览</button></div>:null}
     <textarea {...props} key={paged?page:-1} ref={el} readOnly={paged} value={paged?part:value}

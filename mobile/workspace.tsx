@@ -1,11 +1,12 @@
 import {TextInput} from '../src/shared/paged-text.js'
-import {useDeferredValue,useEffect,useRef,useState,type ChangeEvent} from 'react'
-import {ArrowDown,ArrowUp,Clipboard,FolderOpen,Play,Plus,RotateCcw,Save,Trash2,Upload,LoaderCircle,X,ChevronRight} from 'lucide-react'
+import {DraftRecovery,type TextMemory} from '../src/shared/draft-recovery.js'
+import {useDeferredValue,useEffect,useRef,useState,type ChangeEvent,type RefObject} from 'react'
+import {Clipboard,FolderOpen,Play,Plus,RotateCcw,Save,Trash2,Upload,LoaderCircle,X} from 'lucide-react'
 import {defaults,visible} from '../src/shared/fields.js'
 import {assets} from 'super-slime:mobile-index'
 import {hasDoiBridge} from './plugins/doi.js'
 import type {Field,Options,Value} from '../src/shared/plugin.js'
-import {Back,Glyph,StarButton,JobProgress,active,categories} from './catalog.js'
+import {Back,Glyph,StarButton,JobProgress,PickedFiles,active} from './catalog.js'
 import {Results} from './result.js'
 import {needsFlowText,preferenceOptions,validate,type Job,type Profile,type Input} from './model.js'
 import {prepareAssets,requiredAssets,retainAssets,importAsset,assetName,assetSource,assetFile,cached,type Asset} from './cache.js'
@@ -13,7 +14,8 @@ import {checkSelection} from './selection.js'
 import {size,message,pasteText,copyText} from './io.js'
 
 interface Props{
-  initial:Input
+  initial:WorkspaceInput
+  memory:RefObject<TextMemory>
   profile:Profile
   favorite:()=>void
   back:()=>void
@@ -23,6 +25,7 @@ interface Props{
   cancel:(j:Job)=>void
   notify:(s:string)=>void
   processFiles:(files:File[])=>void
+  updateSelection?:(files:File[])=>void
 }
 export function InputField({field:f,options,change}:{field:Field;options:Options;change:(value:Value)=>void}){
   const value=options[f.key]??f.default??''
@@ -43,7 +46,8 @@ export function InputField({field:f,options,change}:{field:Field;options:Options
     {f.hint&&<small>{f.hint}</small>}
   </label>
 }
-export default function Workspace({initial,profile,settings,favorite,back,jobs,schedule,cancel,notify,processFiles}:Props){
+export type WorkspaceInput=Input&{previousError?:string}
+export default function Workspace({initial,memory,profile,settings,favorite,back,jobs,schedule,cancel,notify,processFiles,updateSelection}:Props){
   const {tool}=initial
   const doi=tool.id==='science.doi'
   const canQuery=doi&&hasDoiBridge()&&Object.values(assets).some(a=>!!a.url)
@@ -129,6 +133,7 @@ export default function Workspace({initial,profile,settings,favorite,back,jobs,s
     setChecking(false)
     if(invalid||validatingInput.current)retry(value=>value+1)
     setFiles(next)
+    updateSelection?.(next)
     reset()
   }
   const readInput=async(read:(signal:AbortSignal)=>Promise<void>)=>{
@@ -142,6 +147,7 @@ export default function Workspace({initial,profile,settings,favorite,back,jobs,s
   const loadText=(read:()=>Promise<string>)=>readInput(async signal=>{
     const value=await read()
     signal.throwIfAborted()
+    if(!value)throw Error('没有可读取的文字，已保留原输入')
     setText(value);reset()
   })
   const handleFiles=(e:ChangeEvent<HTMLInputElement>)=>{
@@ -159,12 +165,6 @@ export default function Workspace({initial,profile,settings,favorite,back,jobs,s
       selected.current=null
       changeFiles(updated)
     })
-  }
-  const shift=(at:number,direction:number)=>{
-    const copy=[...files]
-    const [x]=copy.splice(at,1)
-    copy.splice(at+direction,0,x)
-    changeFiles(copy)
   }
   const submit=(lookup=false)=>{
     if(busy&&job)return cancel(job)
@@ -201,18 +201,22 @@ export default function Workspace({initial,profile,settings,favorite,back,jobs,s
           <button className="icon" aria-label="粘贴" onClick={()=>loadText(pasteText)}><Clipboard size={17}/></button>
           <button className="icon" aria-label="清空输入" onClick={()=>{setText('');reset()}}><Trash2 size={17}/></button>
         </div>
-        <TextInput className="editor" aria-label="输入内容" rows={doi?3:6} autoComplete="off" spellCheck={false} value={text} placeholder={tool.placeholder?.replace('右侧','下方')||'在此输入或粘贴…'} update={next=>{setText(next);reset()}}/>
+        {!tool.flow&&<DraftRecovery memory={memory} id={tool.id} text={text} other={options.other} done={job?.status==='done'} restore={(first,other)=>{
+          setText(first)
+          if(tool.id==='document.diff')setOptions(v=>({...v,other}))
+          reset()
+        }}/>}
+        <TextInput className="editor" aria-label="输入内容" rows={doi?3:6} autoComplete="off" spellCheck={false} value={text}
+          jsonError={tool.id==='dev.json'?(job?job.error:text===initial.text?initial.previousError:undefined):undefined}
+          placeholder={tool.placeholder?.replace('右侧','下方')||'在此输入或粘贴…'} update={next=>{setText(next);reset()}}/>
       </section>:tool.input==='files'?<section className="panel">
-        {files.length?<><div className="line file-controls"><h3>已选 {files.length} 项</h3><span className="space"/>
+        {files.length?<div className="line file-controls"><h3>已选 {files.length} 项</h3><span className="space"/>
+          <button className="link" onClick={()=>processFiles(files)}>换工具</button>
           <button className="link" onClick={()=>changeFiles([])}>清空</button>
           <button className="link" onClick={()=>file.current?.click()}><Plus size={15}/>{tool.maxFiles===1?'更换':'添加'}</button>
-        </div>
-        <div className="picked">{files.map((f,i)=><div className="file-item" key={i}>
-          <span><b>{f.name}</b><small>{size(f.size)}</small></span>
-          {files.length>1&&<><button className="icon" disabled={i===0} aria-label={'上移第 '+(i+1)+' 项 '+f.name} onClick={()=>shift(i,-1)}><ArrowUp size={15}/></button>
-          <button className="icon" disabled={i===files.length-1} aria-label={'下移第 '+(i+1)+' 项 '+f.name} onClick={()=>shift(i,1)}><ArrowDown size={15}/></button></>}
-          <button className="icon" aria-label={'移除第 '+(i+1)+' 项 '+f.name} onClick={()=>changeFiles(files.filter((_,j)=>i!==j))}><X size={16}/></button>
-        </div>)}</div></>:<button className="picker" onClick={()=>file.current?.click()}><FolderOpen size={25}/><b>{pickerLabel}</b><small>{pickerHint}</small></button>}
+        </div>:<button className="picker" onClick={()=>file.current?.click()}><FolderOpen size={25}/><b>{pickerLabel}</b><small>{pickerHint}</small></button>}
+        <PickedFiles files={files} update={changeFiles}/>
+        {minimum>1&&files.length<minimum&&<p className="selection-hint" role="status">{files.length?'还需 '+(minimum-files.length)+' 个文件':'请至少选择 '+minimum+' 个文件'}</p>}
       </section>:null}
       {!!tool.fields?.length&&<section className="panel">
         <div className="line"><h3>参数</h3><span className="space"/><button className="icon" aria-label="恢复默认" onClick={()=>{setOptions(defaults(tool));reset()}}><RotateCcw size={17}/></button>

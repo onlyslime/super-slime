@@ -19,8 +19,8 @@ A lightweight toolbox for Windows and Android. Drop in two PDFs to merge them, c
 
 The [release page](https://github.com/onlyslime/super-slime/releases/latest) includes SHA-256 checksums. The Windows executable is unsigned. The APK uses a local development certificate. Android testing covers the packaged web interface and JVM checks. Physical device testing is still pending.
 
-1. **Pick a file.** Drop it onto the home screen or press the logo. The list adapts to the file type and number of items. Choose a tool before processing begins.
-2. **Find a tool.** Search by name, English keyword, pinyin or extension. On Windows, press `Ctrl + K` to search or `Ctrl + O` to open files. Try `image compress` or `.json`.
+1. **Pick files.** Drop files onto the home screen or press the folder icon in the search field. Add more files in batches. Press the file name to reorder or remove items. Choose 重选 to replace the selection.
+2. **Find a tool.** Focus the search field for favorites and frequently used tools. Try `image compress`, `tpys`, `.json` or `PNG to JPG`. Opening a matching converter presets the output format for this run. On Windows, press `Ctrl + K` to search or `Ctrl + O` to open files.
 3. **Reuse a workflow.** Open 工作流 (Workflows) to chain compatible tools, such as resize → convert → watermark. Save the steps and run them on another batch. Track progress in 任务 (Tasks).
 
 ## What runs locally

@@ -53,7 +53,7 @@ export const windowAction=(action:string,edge?:number)=>call('native.window',{ac
 export const choose=(extensions:string[]=[],multiple=true,folder=false)=>call<string[]>('native.choose',{extensions:extensions.join(','),multiple,folder})
 export const openFolder=(path:string)=>call('native.folder',{path})
 export const copy=(text:string)=>call('native.copy',{text})
-export type FileInfo={path:string;name:string;size:number;extension:string;folder:boolean}
+export type FileInfo={path:string;name:string;size:number;extension:string;folder:boolean;missing?:boolean}
 export const describe=(files:string[])=>call<FileInfo[]>('describe',{files})
 export const bytes=(size:number)=>size>=1024**3?(size/1024**3).toFixed(2)+' GB':size>=1024**2?(size/1024**2).toFixed(1)+' MB':size>=1024?(size/1024).toFixed(1)+' KB':size+' B'
 export const fileName=(path:string)=>path.split(/[/\\]/).pop()??path

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {acceptsFiles,byIds,catalogGroups,groupIds,groupOf,groupTools,rankFiles} from '../src/shared/catalog.js'
+import {acceptsFiles,byIds,catalogGroups,frequent,groupIds,groupOf,groupTools,rankFiles} from '../src/shared/catalog.js'
 import type {Category,Tool} from '../src/shared/plugin.js'
 
 const names=(list:{id:string}[])=>list.map(t=>t.id)
@@ -45,4 +45,24 @@ test('表格与目录优先匹配专用工具，不改变标识或清单顺序',
   assert.equal(acceptsFiles(folder[1],[dir,dir]),false)
   assert.equal(acceptsFiles(folder[0],[dir,dir]),true)
   assert.equal(acceptsFiles(item('pdf.split',1,['pdf']),[dir]),false)
+})
+
+test('文件匹配中按动作搜索优先选择对应格式，指定工具名或 ID 仍可直达',()=>{
+  const join={...item('file.merge'),name:'文件合并'}
+  const pdf={...item('pdf.merge',2,['pdf']),name:'PDF 合并'}
+  const search=(query:string)=>rankFiles([join,pdf],2,'pdf',[join.id],[],query)[0]
+  assert.equal(search('合并'),pdf)
+  assert.equal(search('文件 合并'),join)
+  assert.equal(search('file.merge'),join)
+  const zip=item('file.zip'),compress=item('image.compress',1,['png','jpg'])
+  assert.equal(rankFiles([zip,compress],1,'png',[zip.id],[],'压缩')[0],compress)
+  const text=item('document.diff',1,[],'text')
+  assert.equal(rankFiles([join,text],2,'txt',[],[text.id],'比较')[0],text)
+})
+
+test('空搜索快捷入口优先收藏和最近，过滤停用项且不重复',()=>{
+  const available=['dev.json','pdf.merge','image.resize','document.diff'].map(id=>item(id))
+  assert.deepEqual(names(frequent(available,{favorites:['missing','document.diff'],recent:['image.resize','document.diff']})),
+    ['document.diff','image.resize','pdf.merge','dev.json'])
+  assert.deepEqual(frequent([],{favorites:[],recent:[]}),[])
 })

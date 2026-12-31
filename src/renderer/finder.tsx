@@ -51,6 +51,7 @@ export function Finder({field,tools,picks,choose}:{field:RefObject<HTMLInputElem
     <Search size={17} strokeWidth={2}/>
     <input ref={field} role="combobox" aria-label="全局搜索" aria-autocomplete="list" aria-expanded={open} aria-controls={open?'tool-options':undefined}
       aria-activedescendant={open&&active>=0?'candidate-'+active:undefined} spellCheck={false}
+      title="切换工具 (Ctrl + K)" aria-keyshortcuts="Control+K Control+F" placeholder={open?'搜索并切换工具':undefined}
       value={text} onChange={e=>change(e.currentTarget.value)} onKeyDown={keydown}
       onFocus={e=>{previous.current=e.relatedTarget instanceof HTMLElement?e.relatedTarget:null;show(true)}} onBlur={close}/>
     {text?<button className="icon-btn" title="清除搜索" tabIndex={-1} onMouseDown={e=>e.preventDefault()} onClick={()=>change('')}><X size={15}/></button>:null}

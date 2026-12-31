@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {decodeWorkflow,encodeWorkflow,readWorkflow,reviewNote} from '../src/shared/workflow-file.js'
 import {defaults} from '../src/shared/fields.js'
 import type {Tool} from '../src/shared/plugin.js'
-import type {Workflow} from '../src/shared/types.js'
+import {compatible,outputExtension,type Workflow} from '../src/shared/types.js'
 
 async function catalogue(mobile:boolean){
   const src=resolve(mobile?'mobile/plugins':'src/plugins')
@@ -18,6 +18,33 @@ const windows=await catalogue(false),android=await catalogue(true)
 function flow(tools:Tool[],...ids:string[]):Workflow{
   return {id:'private-local-id',name:'每周整理 方案',steps:ids.map(id=>({id,options:defaults(tools.find(t=>t.id===id)!)}))}
 }
+
+test('工作流以所选格式核对步骤，导入和导出均拒绝把 Word 传给 PDF 页码工具',()=>{
+  const saved=flow(windows,'document.convert','pdf.number')
+  const first=windows.find(t=>t.id==='document.convert')!
+  const next=windows.find(t=>t.id==='pdf.number')!
+  assert.equal(compatible(first,next),true)
+  assert.equal(compatible(first,next,{}),false)
+  assert.throws(()=>encodeWorkflow(saved,windows,'windows'),/第 2 步.*PDF/)
+  saved.steps[0].options.target='pdf'
+  const text=encodeWorkflow(saved,windows,'windows')
+  assert.equal(decodeWorkflow(text,windows,'windows').steps[0].options.target,'pdf')
+  const invalid=JSON.parse(text)
+  invalid.steps[0].options={target:'docx'}
+  assert.throws(()=>decodeWorkflow(JSON.stringify(invalid),windows,'windows'),/第 2 步.*PDF/)
+})
+
+test('工作流正确区分输出格式、跟随输入、页码文字和生成 PDF 的中间编码',()=>{
+  const find=(id:string)=>windows.find(t=>t.id===id)!
+  assert.equal(outputExtension(find('pdf.fromImages'),{format:'jpeg'}),'pdf')
+  assert.equal(outputExtension(find('pdf.number'),{format:'png'}),'pdf')
+  assert.equal(outputExtension(find('image.resize'),{format:'same'}),undefined)
+  assert.equal(compatible(find('image.resize'),find('pdf.fromImages'),{format:'same'}),true)
+  assert.equal(compatible(find('image.qrcode'),find('image.svg'),{format:'png'}),false)
+  assert.equal(compatible(find('image.qrcode'),find('image.svg'),{format:'svg'}),true)
+  assert.equal(compatible(find('pdf.ocr'),find('pdf.number'),{format:'txt'}),false)
+  assert.equal(compatible(find('pdf.ocr'),find('pdf.number'),{format:'pdf'}),true)
+})
 
 test('Windows ↔ Android · 以两端实际工具和常用默认参数互相传递',async()=>{
   for(const ids of [['dev.json','dev.base64'],['pdf.merge','pdf.number'],['image.resize','image.compress'],['pdf.split','pdf.ocr']]){

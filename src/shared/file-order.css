@@ -1,0 +1,4 @@
+.file-order{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.file-order button{gap:5px;color:var(--accent);font-size:13px;min-height:36px;padding:0 8px;border-radius:8px;white-space:nowrap}
+.file-order button:hover:not(:disabled){background:var(--accent-bg,var(--panel))}
+.file-order button:last-child{margin-left:auto}

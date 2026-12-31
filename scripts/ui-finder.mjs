@@ -78,5 +78,12 @@ export async function exerciseFinder({page,shot,rpc,q}){
   assert.equal(await name.inputValue(),'正在编辑的工作流')
   assert.equal((await rpc('boot')).result.runtime,'')
   await page.getByRole('button',{name:'首页',exact:true}).click()
+  await page.getByRole('button',{name:'工作流',exact:true}).first().click()
+  await page.getByRole('button',{name:'继续编辑',exact:true}).click()
+  assert.equal(await name.inputValue(),'正在编辑的工作流')
+  await page.getByTitle('返回工作流').click()
+  await page.getByRole('button',{name:'丢弃',exact:true}).click()
+  await page.getByRole('button',{name:'确认丢弃',exact:true}).click()
+  await page.getByRole('button',{name:'首页',exact:true}).click()
   console.log('工具与工作流搜索、输入法、键盘环选、保留草稿和选区、上下文切换且未启动后台服务通过')
 }

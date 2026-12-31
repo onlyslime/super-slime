@@ -1,6 +1,7 @@
 import {TextInput,TextResult,ComparedText} from '../shared/paged-text.js'
-import { useState, useEffect, useDeferredValue, useMemo, useRef, lazy, Suspense, type ReactNode } from 'react'
-import { ArrowRight, AlertTriangle, ArrowLeft, CheckCircle2, ChevronRight, CircleDashed, Clipboard, Copy, Download, File, FileCheck, FolderOpen, LoaderCircle, Play, RefreshCw, RotateCcw, Save, SlidersHorizontal, Square, Trash2, Upload, X, XCircle } from 'lucide-react'
+import {DraftRecovery,type TextMemory} from '../shared/draft-recovery.js'
+import { useState, useEffect, useLayoutEffect, useDeferredValue, useMemo, useRef, lazy, Suspense, type RefObject } from 'react'
+import { ArrowRight, AlertTriangle, ArrowLeft, CheckCircle2, ChevronRight, Clipboard, Copy, Download, FileCheck, FolderOpen, LoaderCircle, Play, RefreshCw, RotateCcw, Save, Square, Trash2, Upload, X, XCircle } from 'lucide-react'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import type { Options,Result,Tool } from '../shared/plugin.js'
@@ -10,7 +11,7 @@ import { defaults } from '../shared/fields.js'
 import type {TextDraft} from '../shared/text-drop.js'
 import { optionDefaults } from '../shared/preferences.js'
 import { dependencies as needed, nextInputs, preparationOptions, phaseEnd } from '../shared/dependencies.js'
-import { bytes, call, on, choose, copy, describe, fileName, message, openFolder, type FileInfo } from './bridge.js'
+import { bytes, call, on, choose, copy, fileName, message, openFolder, type FileInfo } from './bridge.js'
 import { Fields, FilePicker, OutputFolder } from './forms.js'
 import {useHeaders} from './selection.js'
 import { Emblem, StarButton, State, type Page } from './catalog.js'
@@ -28,6 +29,8 @@ export interface Box extends Boot {
   submit:(job:Job)=>Promise<string>
   favorite:(t:Tool)=>void
   open:(t:Tool)=>void
+  pickFiles:(folder:boolean)=>void
+  locateFile:(index:number)=>void
   continueWith:(files:string[])=>Promise<void>
   back:()=>void
 }
@@ -99,16 +102,24 @@ export function Results({result:r,notify,folder,tool,continueWith,pickWindow}:{r
 }
 export function TaskResult({task,notify,tool,continueWith,pickWindow}:{task:Task;notify:Box['notify'];tool?:Tool;continueWith?:Box['continueWith'];pickWindow?:ChooseWindow}) {
   const [result,setResult]=useState<Result|null>()
+  const [failure,setFailure]=useState('')
+  const [attempt,retry]=useState(0)
   useEffect(()=>{
     let alive=true
-    setResult(undefined)
-    if(task.status==='done')call<Result|null>('result',{id:task.id}).then(r=>{if(alive)setResult(r)})
+    setResult(undefined);setFailure('')
+    if(task.status==='done')call<Result|null>('result',{id:task.id})
+      .then(r=>{if(alive)setResult(r)})
+      .catch(e=>{if(alive)setFailure(message(e)||'请稍后重试')})
     return ()=>{alive=false}
-  },[task.id,task.status])
+  },[task.id,task.status,attempt])
   if(active(task)) return <div className="running"><LoaderCircle size={26} className="spin"/><strong>{task.message||'执行中'}</strong>
     <progress max="1" value={task.progress}/><span>{Math.round(task.progress*100)}%</span>
     <button className="btn" onClick={()=>call('cancel',{id:task.id})}><Square size={14}/>取消任务</button></div>
   if(task.status==='error'||task.status==='cancelled')return <div className="outcome error"><XCircle size={23}/><h3>{task.status==='error'?'未能完成':'任务已取消'}</h3><p>{task.error}</p></div>
+  if(failure)return <State icon={AlertTriangle} detail={failure} action={<div className="button-row">
+    {task.folder&&<button className="btn" onClick={()=>openFolder(task.folder!)}>打开目录</button>}
+    <button className="btn" onClick={()=>retry(v=>v+1)}>重新读取</button>
+  </div>}>未能读取处理结果</State>
   if(result===undefined)return <div className="running"><LoaderCircle className="spin" size={22}/></div>
   if(!result)return <State icon={CheckCircle2} detail={task.folder?'结果文件保留在输出目录中':'为保护隐私，旧任务的正文不会写入历史记录'} action={task.folder&&<button className="btn" onClick={()=>openFolder(task.folder!)}>打开目录</button>}>任务已完成</State>
   return <Results result={result} notify={notify} tool={tool} folder={task.folder} continueWith={continueWith} pickWindow={pickWindow}/>
@@ -121,6 +132,7 @@ function selectionIssue(tool:Tool,files:FileInfo[]){
   if(files.length<min)return tool.input==='folder'?'请选择文件夹':min===1?'请选择文件':'请至少选择 '+min+' 个文件'
   if(files.length>max)return '一次最多选择 '+max+' 项'
   for(const item of files){
+    if(item.missing)return '无法读取「'+item.name+'」，请补选或移除这一项'
     if(tool.input==='folder'&&!item.folder)return '请选择文件夹'
     if(tool.input==='files'&&item.folder)return '请选择文件，当前工具不接受文件夹'
     if(item.folder)continue
@@ -129,7 +141,8 @@ function selectionIssue(tool:Tool,files:FileInfo[]){
   }
   return ''
 }
-export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:TextDraft;tool:Tool;flow?:Workflow;files:FileInfo[];setFiles:(f:FileInfo[])=>void}) {
+export type WorkspaceDraft=TextDraft&{folder?:string;previousError?:string}
+export function Workspace({box,tool,flow,files,setFiles,draft,memory}:{box:Box;draft?:WorkspaceDraft;memory:RefObject<TextMemory>;tool:Tool;flow?:Workflow;files:FileInfo[];setFiles:(f:FileInfo[])=>void}) {
   const [text,setText]=useState(draft?.text??'')
   const deferred=useDeferredValue(text)
   const confirmEach=['system.windows','science.doi'].includes(tool.id)
@@ -139,8 +152,26 @@ export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:T
   const [submitting,setSubmitting]=useState(false)
   const [error,setError]=useState('')
   const initial=box.settings.output||box.defaultOutput
-  const [folder,setFolder]=useState(initial)
+  const [folder,setFolder]=useState(draft?.folder||initial)
+  // Native drops and Ctrl+O can change the selection outside FilePicker.
+  // Never paint a previous run's actions next to a different set of inputs.
+  useLayoutEffect(()=>{setTaskId('');setError('')},[files,folder])
   const task=box.tasks.find(t=>t.id===taskId)
+  const resultPanel=useRef<HTMLDivElement>(null)
+  const errorNotice=useRef<HTMLParagraphElement>(null)
+  useLayoutEffect(()=>{
+    if(error)errorNotice.current?.scrollIntoView({block:'nearest'})
+  },[error])
+  useEffect(()=>{
+    if(!task?.id)return
+    const frame=requestAnimationFrame(()=>{
+      const panel=resultPanel.current
+      const editor=panel?.previousElementSibling
+      if(panel&&editor&&panel.getBoundingClientRect().top>=editor.getBoundingClientRect().bottom)
+        panel.scrollIntoView({block:'start'})
+    })
+    return ()=>cancelAnimationFrame(frame)
+  },[task?.id])
   const busy=submitting||task&&active(task)
   const steps=flow?flow.steps:[{id:tool.id,options:opts}]
   const list=steps.map(s=>box.tools.find(t=>t.id===s.id)!)
@@ -238,7 +269,10 @@ export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:T
   })
   const importText=async()=>{
     const [path]=await choose(['txt','md','markdown','json','jsonl','ndjson','yaml','yml','csv','tsv','xml','sql','bib','tex'],false)
-    if(path) {setText(await call<string>('readText',{path}));resetResult()}
+    if(!path)return
+    const next=await call<string>('readText',{path})
+    if(!next)return box.notify('文件为空，已保留原输入')
+    setText(next);resetResult()
   }
   const configure=()=>{
     const config={...box.settings.config}
@@ -264,11 +298,23 @@ export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:T
             <div className="panel-title"><b>{tool.id==='document.diff'?'原始文本':'输入'}</b><span className="grow"/>
               {tool.sample&&<button className="small-link" onClick={()=>{setText(tool.sample!);resetResult()}}>示例</button>}
               <button className="icon-btn" title="从文件导入" onClick={importText}><Upload size={15}/></button>
-              <button className="icon-btn" title="粘贴" onClick={async()=>{setText(await call<string>('native.paste'));resetResult()}}><Clipboard size={15}/></button>
+              <button className="icon-btn" title="粘贴" onClick={async()=>{
+                const next=await call<string>('native.paste')
+                if(!next)return box.notify('剪贴板没有可读取的纯文本')
+                setText(next);resetResult()
+              }}><Clipboard size={15}/></button>
               <button className="icon-btn" title="清空" onClick={()=>{setText('');resetResult()}}><Trash2 size={15}/></button>
             </div>
-            <TextInput spellCheck={false} aria-label="输入内容" className={'editor'+(mark?' tall':'')} value={text} update={next=>{setText(next);resetResult()}} placeholder={tool.placeholder??'在这里输入或粘贴文本…'}/>
-          </div>:tool.input!=='none'?<FilePicker tool={tool} files={files} update={v=>{setFiles(v);resetResult()}}/>:null}
+            {!flow&&<DraftRecovery memory={memory} id={tool.id} text={text} other={opts.other} done={task?.status==='done'} restore={(first,other)=>{
+              setText(first)
+              if(tool.id==='document.diff')setOptions(v=>({...v,other}))
+              resetResult()
+            }}/>}
+            <TextInput spellCheck={false} aria-label="输入内容" className={'editor'+(mark?' tall':'')} value={text}
+              jsonError={!flow&&tool.id==='dev.json'?(task?task.error:text===draft?.text?draft.previousError:undefined):undefined}
+              update={next=>{setText(next);resetResult()}} placeholder={tool.placeholder??'在这里输入或粘贴文本…'}/>
+          </div>:tool.input!=='none'?<FilePicker tool={tool} files={files} update={setFiles} add={box.pickFiles} locate={box.locateFile}
+            match={()=>void box.continueWith(files.map(f=>f.path)).catch(e=>box.notify(message(e),true))}/>:null}
           {issue&&!!files.length&&<p className="inline-error" role="alert">{issue}</p>}
           {!flow&&!!tool.fields?.length&&<section className="params">
             <div className="panel-title"><b>参数</b><div className="grow"/>
@@ -280,7 +326,7 @@ export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:T
           {!textMode&&tool.input==='none'&&!tool.fields?.length&&<p className="hint">{tool.description}</p>}
           {!flow&&tool.hint&&<p className="hint">{tool.hint}</p>}
           {last.output==='files'&&<OutputFolder path={folder} change={setFolder} initial={initial}/>}
-          {error&&<p role="alert" className="inline-error">{error}</p>}
+          {error&&<p ref={errorNotice} role="alert" className="inline-error">{error}</p>}
         </div>
         <div className="actions">
           {loading?<span className="preparing" title={transferLabel}>
@@ -295,9 +341,12 @@ export function Workspace({box,tool,flow,files,setFiles,draft}:{box:Box;draft?:T
           <button className="btn primary" title="Ctrl + Enter" aria-keyshortcuts="Control+Enter" disabled={!!busy||pending||!!problem} onClick={run}>{busy?<LoaderCircle className="spin" size={16}/>:<Play size={15} fill="currentColor"/>}{busy?'执行中':mark?'生成预览':flow?'运行工作流':windowTool?opts.mode==='list'?'列出窗口':'应用调整':'开始处理'}</button>
         </div>
       </div>
-      <div className="panel work-result">
-        <div className="panel-title"><b>{mark?'预览':'结果'}</b><span className="grow"/>{task&&<button className="small-link" onClick={()=>box.navigate('tasks')}>任务<ChevronRight size={14}/></button>}</div>
-        {task?<TaskResult task={task} notify={box.notify} tool={last} continueWith={box.continueWith} pickWindow={windowTool?pickWindow:undefined}/>:mark&&deferred?<Results result={{markdown:deferred,text:deferred}} notify={box.notify} tool={tool}/>:<State icon={FileCheck}>{textMode&&!text||!textMode&&waiting?'等待输入':'等待处理'}</State>}
+      <div className="panel work-result" ref={resultPanel}>
+        <div className="panel-title"><b>{mark?'预览':'结果'}</b><span className="grow"/>
+          <button className="small-link jump-input" onClick={()=>resultPanel.current?.closest('.tool-page')?.scrollIntoView({block:'start'})}>返回输入</button>
+          {task&&<button className="small-link" onClick={()=>box.navigate('tasks')}>任务<ChevronRight size={14}/></button>}
+        </div>
+        {task?<TaskResult key={task.id} task={task} notify={box.notify} tool={last} continueWith={box.continueWith} pickWindow={windowTool?pickWindow:undefined}/>:mark&&deferred?<Results result={{markdown:deferred,text:deferred}} notify={box.notify} tool={tool}/>:<State icon={FileCheck} detail={!flow&&tool.input!=='none'?tool.description:undefined}>{textMode&&!text||!textMode&&waiting?'等待输入':'等待处理'}</State>}
       </div>
     </div>}
   </div>

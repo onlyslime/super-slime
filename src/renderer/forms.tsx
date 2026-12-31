@@ -1,9 +1,10 @@
 import {TextInput} from '../shared/paged-text.js'
-import { useRef, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, Check, ChevronDown, FilePlus2, FolderPlus, FolderOpen, GripVertical, RotateCcw, Trash2, X } from 'lucide-react'
+import { type ReactNode } from 'react'
+import { ArrowDown, ArrowUp, ChevronDown, FilePlus2, FolderPlus, FolderOpen, X } from 'lucide-react'
 import type { Field, Options, Tool } from '../shared/plugin.js'
 import { visible } from '../shared/fields.js'
-import { bytes, call, choose, describe, fileName, type FileInfo } from './bridge.js'
+import {useFileOrder} from '../shared/file-order.js'
+import { bytes, choose, type FileInfo } from './bridge.js'
 
 export function Switch({on,change,label,disabled}:{on:boolean;change:(on:boolean)=>void;label:string;disabled?:boolean}) {
   return <button type="button" className="switch" role="switch" aria-checked={!!on} onClick={()=>change(!on)} aria-label={label} disabled={disabled}><i/></button>
@@ -34,35 +35,44 @@ export function move<T>(list:T[],from:number,to:number) {
   next.splice(to,0,...next.splice(from,1))
   return next
 }
-export function FilePicker({tool,files,update}:{tool:Tool;files:FileInfo[];update:(items:FileInfo[])=>void}) {
+type Selection={files:FileInfo[];update:(items:FileInfo[])=>void}
+export function FileList({files,update:apply,single=false,expanded=true,locate}:Selection&{single?:boolean;expanded?:boolean;locate?:(index:number)=>void}){
+  const {list,controls,change:update}=useFileOrder(files,apply)
+  if(!expanded)return null
+  return <>{controls}{files.length>0&&<div className="inputs" ref={list}>{files.map((f,i)=>{
+    const label='第 '+(i+1)+' 项 '+f.name
+    return <div className={'file-item'+(f.missing?' missing-file':'')} key={f.path}>
+      <span className="seq">{i+1}</span><span className="file-name" title={f.path}>{f.name||f.path}</span>
+      {f.missing&&locate?<button className="small-link" aria-label={'补选'+label} onClick={()=>locate(i)}>补选</button>:
+        <small>{f.folder?'文件夹':bytes(f.size)}</small>}
+      {!single&&files.length>1&&<>
+        <button title="上移" aria-label={'上移'+label} className="icon-btn" disabled={i===0} onClick={()=>update(move(files,i,i-1))}><ArrowUp size={14}/></button>
+        <button title="下移" aria-label={'下移'+label} className="icon-btn" disabled={i===files.length-1} onClick={()=>update(move(files,i,i+1))}><ArrowDown size={14}/></button>
+      </>}
+      <button title="移除" aria-label={'移除'+label} className="icon-btn" onClick={()=>update(files.filter((_,k)=>k!==i))}><X size={15}/></button>
+    </div>
+  })}</div>}</>
+}
+export function FilePicker({tool,files,update,add,match,locate}:Selection&{tool:Tool;add:(folder:boolean)=>void;match:()=>void;locate:(index:number)=>void}) {
   const folder=tool.input==='folder'
   const mixed=tool.input==='paths'
   const single=tool.maxFiles===1||folder
   const exts=tool.extensions?.map(x=>x.toUpperCase()).join('、')
-  async function add(asFolder=false) {
-    const paths=await choose(tool.extensions,!single,asFolder)
-    if(paths.length) {
-      const items=await describe(paths)
-      update(single?items:[...files,...items.filter(i=>!files.some(f=>f.path===i.path))])
-    }
-  }
   return <section className="input-section">
     <div className="panel-title"><b>{folder?'文件夹':'文件'}{files.length>0?' · '+files.length:''}</b><div className="grow"/>{files.length>0&&<>
+      <button className="small-link" disabled={files.some(f=>f.missing)} onClick={match}>换工具</button>
       <button className="small-link" onClick={()=>update([])}>清空</button>
       <button className="small-link" onClick={()=>add(folder)}>{single?'重新选择':'添加文件'}</button>{mixed&&<button className="small-link" onClick={()=>add(true)}>添加文件夹</button>}
     </>}</div>
-    {!files.length?<div className="input-zone">
+    {!files.length&&<div className="input-zone">
       <button className="zone-link" onClick={()=>add(folder)}>
         {folder?<FolderPlus size={26}/>:<FilePlus2 size={26}/>}
         <strong>选择或拖入{folder?'文件夹':'文件'}</strong>
         <small title={exts}>{exts||(folder?'读取目录内容':single?'单个文件':'可多选')}</small>
       </button>
       {mixed&&<button className="small-link" onClick={()=>add(true)}>选择文件夹</button>}
-    </div>:<div className="inputs">{files.map((f,i)=><div className="file-item" key={f.path+i}>
-      <span className="seq">{i+1}</span><span className="file-name" title={f.path}>{f.name||f.path}</span><small>{f.folder?'文件夹':bytes(f.size)}</small>
-      {!single&&files.length>1&&<><button title="上移" className="icon-btn" disabled={i===0} onClick={()=>update(move(files,i,i-1))}><ArrowUp size={14}/></button><button title="下移" className="icon-btn" disabled={i===files.length-1} onClick={()=>update(move(files,i,i+1))}><ArrowDown size={14}/></button></>}
-      <button title="移除" className="icon-btn" onClick={()=>update(files.filter((_,k)=>k!==i))}><X size={15}/></button>
-    </div>)}</div>}
+    </div>}
+    <FileList files={files} update={update} single={single} locate={locate}/>
   </section>
 }
 export function OutputFolder({path,change,initial}:{path:string;change:(v:string)=>void;initial:string}) {

@@ -28,7 +28,7 @@ function normalize(raw:unknown,tools:Tool[],options:{from:Platform;to:Platform;w
   const {from,to,writing,notes}=options
   const limit=to==='android'?8:16
   if(!Array.isArray(raw)||raw.length<2||raw.length>limit)throw Error('当前设备支持 2 至 '+limit+' 个步骤')
-  let previous:Tool|undefined
+  let previous:{tool:Tool;options:Options}|undefined
   return raw.map((item,i)=>{
     try{
       const step=record(item,writing?undefined:['id','version','options'])
@@ -40,8 +40,7 @@ function normalize(raw:unknown,tools:Tool[],options:{from:Platform;to:Platform;w
         if(typeof step.version!=='string'||!/^\d+\.\d+\.\d+$/.test(step.version)||
           step.version.split('.')[0]!==version(tool).split('.')[0])throw Error(tool.name+' 的工具版本不兼容')
       }
-      if(previous&&!compatible(previous,tool))throw Error('上一项结果无法传给「'+tool.name+'」')
-      previous=tool
+      if(previous&&!compatible(previous.tool,tool,previous.options))throw Error('上一项结果无法传给「'+tool.name+'」')
       const params={...record(step.options)}
       // The desktop OCR offers a choice of text or searchable PDF. A phone
       // always emits text and additionally supports compact lines.
@@ -90,6 +89,7 @@ function normalize(raw:unknown,tools:Tool[],options:{from:Platform;to:Platform;w
           throw Error('「'+f.label+'」与当前模式不兼容')
         if(f.type==='folder'||f.type==='file')delete values[f.key]
       }
+      previous={tool,options:values}
       return {id:tool.id,options:values}
     }catch(e){throw Error('第 '+(i+1)+' 步 · '+(e instanceof Error?e.message:'无法读取'))}
   })

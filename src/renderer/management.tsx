@@ -6,24 +6,55 @@ import type {FeatureState,PreviousModules} from '../shared/modules.js'
 import type { Engine, Settings, Task } from '../shared/types.js'
 import { active } from '../shared/types.js'
 import { call, copy, choose, bytes, openFolder, message } from './bridge.js'
-import { categories, Emblem, PageHead, Section, State } from './catalog.js'
+import { categories, Emblem, PageHead, Section, State, useSearch } from './catalog.js'
 import { TaskResult, type Box } from './workspace.js'
 import { Select, Switch } from './forms.js'
 import { dependencies } from '../shared/dependencies.js'
 
-export function TasksPage({box,refresh}:{box:Box;refresh:(tasks:Task[])=>void}) {
+export function TasksPage({box,refresh,editInput}:{box:Box;refresh:(tasks:Task[])=>void;editInput:(task:Task)=>Promise<void>}) {
   const [expanded,setExpanded]=useState('')
   const [filter,setFilter]=useState('all')
+  const [clearing,setClearing]=useState<string[]>([])
+  const [loading,setLoading]=useState(false)
+  const repeat=async(t:Task)=>{
+    setLoading(true)
+    try{
+      const id=await call<string>('retry',{id:t.id})
+      setFilter('all');setExpanded(id)
+      document.querySelector('main')?.scrollTo(0,0)
+      box.notify('已加入队列')
+    }catch(e){box.notify(message(e),true)}
+    finally{setLoading(false)}
+  }
+  const completed=box.tasks.filter(t=>!active(t))
+  const clear=async()=>{
+    setClearing([])
+    if(completed.some(t=>!clearing.includes(t.id)))return box.notify('有新任务结束，请查看结果后再清除')
+    try{
+      refresh(await call<Task[]>('clear'))
+      setExpanded('')
+      box.notify('已清除记录，文件已保留')
+    }catch(e){box.notify(message(e),true)}
+  }
   const names={queued:'排队中',running:'执行中',done:'已完成',cancelled:'已取消',error:'失败'}
   const tasks=box.tasks.filter(t=>filter==='all'||(filter==='active'?active(t):t.status===filter))
   return <div className="page enter">
     <PageHead title="任务">
-      <button className="btn" disabled={!box.tasks.some(t=>!active(t))} onClick={async()=>{refresh(await call<Task[]>('clear'));box.notify('已清除记录，文件已保留')}}><Trash2 size={15}/>清除记录</button>
+      <button className="btn" disabled={loading||!completed.length} onClick={()=>setClearing(completed.map(t=>t.id))}><Trash2 size={15}/>清除记录</button>
     </PageHead>
+    {!!clearing.length&&<Modal label="确认清除记录" close={()=>setClearing([])}>
+      <h2>清除全部已结束的任务记录？</h2>
+      <p>未另存的文字结果会丢失。输出文件和正在进行的任务会保留。</p>
+      <div className="button-row">
+        <button className="btn" onClick={()=>setClearing([])}>取消</button>
+        <button className="btn danger" onClick={clear}>确认清除</button>
+      </div>
+    </Modal>}
     <div className="filter-tabs">{[['all','全部'],['active','进行中'],['done','已完成'],['error','失败'],['cancelled','已取消']].map(([key,title])=><button key={key} className={filter===key?'chosen':''} onClick={()=>setFilter(key)}>{title}</button>)}</div>
     {!tasks.length?<State icon={ListTodo}>暂无{filter==='all'?'':filter==='active'?'进行中':names[filter as keyof typeof names]}任务</State>:
     <div className="rows">{tasks.map(t=>{
       const tool=box.tools.find(x=>x.id===t.toolId)
+      const canRepeat=tool&&!active(t)&&t.retryable&&!box.settings.disabled.includes(tool.id)&&!['system.windows','science.doi','system.clipboard'].includes(tool.id)
       const elapsed=t.started?' · '+(Math.max(0,(t.ended??Date.now())-t.started)/1000).toFixed(1)+' 秒':''
       const expandedRow=expanded===t.id
       return <article className="panel task-row" key={t.id}>
@@ -35,7 +66,12 @@ export function TasksPage({box,refresh}:{box:Box;refresh:(tasks:Task[])=>void}) 
           <div className="row-actions">
             {active(t)&&<button className="btn" onClick={()=>call('cancel',{id:t.id})}><Square size={13}/>取消</button>}
             {!!t.folder&&<button className="icon-btn" title="打开输出目录" onClick={()=>openFolder(t.folder!)}><FolderOpen size={17}/></button>}
-            {!active(t)&&t.retryable&&tool?.id!=='system.windows'&&tool?.id!=='science.doi'&&<button className="icon-btn" title="重新执行" onClick={async()=>{await call('retry',{id:t.id});box.notify('已加入队列')}}><RotateCw size={16}/></button>}
+            {canRepeat&&<>
+              {(expandedRow||t.status==='error')&&<button className="btn" disabled={loading} onClick={()=>{
+                setLoading(true);void editInput(t).finally(()=>setLoading(false))
+              }}>修改输入</button>}
+              <button className="icon-btn" disabled={loading} title="重新执行" onClick={()=>void repeat(t)}><RotateCw size={16}/></button>
+            </>}
             <button className="icon-btn" title={expandedRow?'收起详情':'任务详情'} onClick={()=>setExpanded(expandedRow?'':t.id)}>{expandedRow?<ChevronDown size={18}/>:<ChevronRight size={18}/>}</button>
           </div>
         </div>
@@ -231,6 +267,7 @@ import { Scene,scenes } from './themes.js'
 export function SettingsPage({box,native}:{box:Box;native:{menu:boolean;version:string}}) {
   const {settings:p,settingsChange:update}=box
   const [filter,setFilter]=useState('')
+  const filtered=useSearch(box.tools,filter)
   const [menu,setMenu]=useState(native.menu)
   const [tab,setTab]=useState('general')
   const toggle=async(key:'tray'|'hotkey'|'menu',on:boolean)=>{
@@ -277,12 +314,14 @@ export function SettingsPage({box,native}:{box:Box;native:{menu:boolean;version:
       </div>
     </>}
     {tab==='tools'&&<>
-      <label className="search filter-input"><Search size={17}/><input aria-label="筛选工具" value={filter} onChange={e=>setFilter(e.target.value)}/></label>
-      <div className="panel options-panel">{box.tools.filter(t=>(t.name+t.id).toLowerCase().includes(filter.toLowerCase())).map(t=>
+      <label className="search filter-input"><Search size={17}/><input aria-label="筛选工具" placeholder="搜索工具名、拼音或扩展名" value={filter} onChange={e=>setFilter(e.target.value)}/>
+        {filter&&<button className="icon-btn" title="清除筛选" onClick={()=>setFilter('')}><X size={15}/></button>}
+      </label>
+      {!filtered.length?<State icon={Search} detail="试试工具名、拼音或扩展名，如 .pdf">没有匹配的工具</State>:<div className="panel options-panel">{filtered.map(t=>
         <OptionRow key={t.id} title={t.name} detail={categories[t.category][0]+' · '+t.id+' · v'+t.version}>
           {p.config[t.id]&&<button className="small-link" onClick={()=>{const config={...p.config};delete config[t.id];update({config})}}>清除自定义参数</button>}
           <Switch label={t.name} on={!p.disabled.includes(t.id)} change={on=>update({disabled:on?p.disabled.filter(id=>id!==t.id):[...p.disabled,t.id]})}/>
-        </OptionRow>)}</div>
+        </OptionRow>)}</div>}
     </>}
     {tab==='about'&&<div className="panel options-panel">
       <div className="about-header"><img src="./logo.svg" alt=""/><div><h2>super-slime</h2><p>版本 {box.version} · Windows x64</p></div></div>

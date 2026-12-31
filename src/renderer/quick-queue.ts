@@ -53,7 +53,7 @@ export class QuickQueue {
     const tools=job.steps.map(({id})=>this.tools.get(id)!)
     for(const [i,t] of tools.entries()){
       if(!t?.quick||this.disabled.includes(t.id))throw Error('工具未启用')
-      if(i&&!compatible(tools[i-1],t))throw Error('工作流格式不匹配')
+      if(i&&!compatible(tools[i-1],t,job.steps[i-1].options))throw Error('工作流格式不匹配，请检查第 '+(i+1)+' 步')
     }
     const task:Task={id:'quick-'+crypto.randomUUID(),name:job.name||tools[0].name,toolId:tools[0].id,inputCount:0,
       created:Date.now(),status:'queued',progress:0,logs:[],message:'等待处理',retryable:true}
@@ -122,8 +122,10 @@ export class QuickQueue {
     if(!String(params?.id).startsWith('quick-'))return
     const r=this.records.get(params.id)
     if(method==='result')return Promise.resolve(r?.result??null)
-    if(method==='retry'){
-      if(!r?.job||active(r.task))throw Error('请重新打开工具后再运行')
+    if(method==='retry'||method==='retryInput'){
+      if(!r?.job||!r.task.retryable||active(r.task))throw Error('请重新打开工具后再运行')
+      if(r.job.steps.some(s=>this.disabled.includes(s.id)))throw Error('该工具已停用，请先启用')
+      if(method==='retryInput')return Promise.resolve(structuredClone(r.job))
       return Promise.resolve(this.add(r.job))
     }
     if(method==='cancel'){

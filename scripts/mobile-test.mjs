@@ -130,6 +130,14 @@ try{
     await (await import('./ui-text-input.mjs')).exerciseTextDrop({page,shot})
     assert.equal(requests.length,0)
   }
+  if(process.argv.includes('--workflow-editor')){
+    await (await import('./ui-workflow-editor.mjs')).exerciseWorkflowEditor({page,shot})
+    assert.equal(requests.length,0)
+  }
+  if(process.argv.includes('--task-edit')){
+    await (await import('./ui-task-edit.mjs')).exerciseTaskEdit({page,shot})
+    assert.equal(requests.length,0)
+  }
   await search('dev.json','JSON')
   await press('收藏')
   await press('示例')
@@ -151,6 +159,10 @@ try{
   const bytes=await readFile(await download.path())
   assert.deepEqual((await PDFDocument.load(bytes)).getPages().map(p=>p.getWidth()),[300,420])
   console.log('两份中文 PDF 合并、下载并按页核验通过')
+  if(process.argv.includes('--file-order')){
+    await start()
+    await (await import('./ui-file-order.mjs')).exerciseFileOrder({page,shot})
+  }
   await start()
   await search('pdf.split','PDF拆分')
   await choose([files[0]])

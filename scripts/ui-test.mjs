@@ -112,6 +112,8 @@ try {
   assert.deepEqual(await page.locator('.tool-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),['image.compress'])
   await shot('search')
   if(process.argv.includes('--textdrop'))await (await import('./ui-text-input.mjs')).exerciseTextDrop({page,data,shot,rpc})
+  if(process.argv.includes('--workflow-editor'))await (await import('./ui-workflow-editor.mjs')).exerciseWorkflowEditor({page,shot,rpc})
+  if(process.argv.includes('--task-edit'))await (await import('./ui-task-edit.mjs')).exerciseTaskEdit({page,shot,rpc})
   if(process.argv.includes('--large')){
     await (await import('./ui-large.mjs')).largeText({page,shot,shots,q,rpc,data})
   }
@@ -248,6 +250,7 @@ try {
   if(full){
     const {exercise}=await import('./ui-journey.mjs')
     await exercise({page,data,shot,rpc,q})
+    if(process.argv.includes('--file-order'))await (await import('./ui-file-order.mjs')).exerciseFileOrder({page,data,shot,rpc})
   }
   await page.getByTitle('切换深色模式').click()
   await navigate(page,'首页')

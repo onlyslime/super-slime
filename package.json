@@ -1,7 +1,7 @@
 {
   "name": "super-slime",
   "productName": "super-slime",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "A local-first toolbox for Windows and Android with on-demand components.",
   "repository": "github:onlyslime/super-slime",
   "author": "super-slime",

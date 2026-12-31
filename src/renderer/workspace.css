@@ -1,4 +1,6 @@
 @import '../shared/text-pages.css';
+@import '../shared/workflow-editor.css';
+@import '../shared/file-order.css';
 .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);min-width:0;box-shadow:var(--shadow)}
 .tool-header{gap:13px;margin-bottom:23px}
 .tool-header .glyph{width:38px;height:38px;border-radius:12px}
@@ -8,9 +10,11 @@
 .tool-page{display:flex;flex-direction:column;height:100%;padding-bottom:26px!important}
 .work-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0;flex:1}
 .work-grid .panel{display:flex;flex-direction:column;min-height:0}
-.panel-title,.result-top,.actions,.output-item,.file-item,.file-field,.color-field,.file-field,.path-button,.alert,.row,.row-heading,.row-actions,.row-progress,.option-row,.about-header,.new-step,.flow-name,.preset-icons,.preset-icons>span{display:flex;align-items:center}
+.panel-title,.result-top,.actions,.output-item,.file-item,.file-field,.color-field,.file-field,.path-button,.alert,.row,.row-heading,.row-actions,.row-progress,.option-row,.about-header,.flow-name,.preset-icons,.preset-icons>span{display:flex;align-items:center}
 .panel-title{gap:7px;min-height:31px;margin-bottom:9px}
 .panel-title b{font-size:14px}
+.input-section .panel-title{flex-wrap:wrap;gap:12px}
+.input-section .panel-title .small-link{min-height:32px}
 .work-fields,.work-result{padding:18px 20px 20px}
 .work-fields{overflow:auto;flex:1}
 .work-fields>section+section,.work-fields .text-entry+.params,.output-folder{margin-top:20px}
@@ -39,8 +43,10 @@
 .inputs{border:1px solid var(--line);border-radius:9px;max-height:250px;overflow:auto}
 .file-item{gap:7px;padding:7px 9px}
 .file-item+.file-item{border-top:1px solid var(--line)}
-.file-item .icon-btn{width:24px;min-width:24px;height:24px}
+.file-item .icon-btn{width:30px;min-width:30px;height:30px}
 .file-item small{white-space:nowrap}
+.file-item.missing-file{background:var(--danger-bg);color:var(--danger)}
+.missing-file .small-link{min-height:30px;padding-inline:6px;text-decoration:underline}
 .file-name,.output-item span,.option-copy p,.row-heading small,.result-summary,.path-button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .file-name{font-size:12.5px;flex:1}
 .seq{background:var(--muted-bg);color:var(--dim);padding:2px 6px;font-size:11px;border-radius:5px}
@@ -86,6 +92,7 @@
 .inline-error,.outcome.error{color:var(--danger);font-size:13px;overflow-wrap:anywhere}
 .inline-error{margin-top:10px}
 .work-result>.panel-title{border-bottom:1px solid var(--line);padding-bottom:13px;min-height:40px;margin:0}
+.jump-input{display:none}
 .work-result .running,.outcome{flex:1;gap:13px;padding:20px}
 .running strong{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .running progress{width:70%;max-width:330px}
@@ -182,8 +189,9 @@ tbody tr:hover{background:var(--bg)}
 .flow-name{padding:16px 18px;gap:16px}
 .flow-name input{flex:1}
 .flow-editor{margin-top:15px}
-.new-step{gap:12px;margin-top:18px}
-.new-step .select-wrap{flex:1}
+.flow-form>.page-head{position:sticky;top:0;z-index:2;margin:-8px 0 12px;padding-block:8px;background:var(--bg)}
+.flow-form :is(.flow-step,.step-picker,[id^=flow-step-]){scroll-margin-top:60px}
+.flow-form .row-heading small{white-space:normal}
 .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(296px,100%),1fr));gap:11px}
 .preset{align-items:center;gap:12px;color:var(--muted);padding:16px;white-space:normal;text-align:left}
 .preset strong{font-size:14px;font-weight:550}
@@ -193,6 +201,15 @@ tbody tr:hover{background:var(--bg)}
 .preset-icons{flex:none}
 @container(max-width:875px){.work-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:12px}.work-fields,.work-result,.actions{padding:13px}.fields{gap:11px}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.engine-info{max-width:100px}.row{gap:9px;padding:13px}.row-heading{gap:9px}.option-copy p{white-space:normal}.table-wrap{max-height:360px}}
 @container(max-width:675px){.tool-page{height:auto}.work-grid{grid-template-columns:1fr}.work-result{min-height:260px}.result-body{max-height:530px}.option-row{flex-wrap:wrap;gap:9px}.option-copy p{max-width:none}.engine-info{display:none}.engine .row,.task-row .row{flex-wrap:wrap}.engine .row-heading,.task-row .row-heading{min-width:50%}.engine .row-actions{margin-left:auto}.row-heading .glyph{display:none}.filter-tabs{gap:12px}.work-fields{overflow:visible}.editor{height:190px!important}.presets{grid-template-columns:1fr}}
+@container(max-width:675px){
+  .work-input>.actions{position:sticky;bottom:0;z-index:2;background:var(--surface);border-radius:0 0 var(--radius) var(--radius);box-shadow:0 -7px 12px -10px #392b2333}
+  .tool-header{margin-bottom:12px}
+  .work-fields .text-entry+.params{margin-top:12px}
+  .work-input .editor:not(.tall){min-height:112px;height:clamp(112px,calc(100vh - 385px),190px)!important}
+  .work-fields :is(input,select,textarea,button,.inline-error){scroll-margin-block-end:76px}
+  .work-result{scroll-margin-top:12px}
+  .work-result .jump-input{display:inline-flex}
+}
 
 .window-choice{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;background:var(--muted-bg);border-radius:6px;padding:3px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .window-choice:hover{background:var(--accent);color:var(--bg)}

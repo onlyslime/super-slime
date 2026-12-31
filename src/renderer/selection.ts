@@ -1,7 +1,28 @@
 import {useEffect,useRef,useState} from 'react'
 import type {Tool} from '../shared/plugin.js'
 import {headerMismatch} from '../shared/signatures.js'
-import {call,message,type FileInfo} from './bridge.js'
+import {call,choose,message,type FileInfo} from './bridge.js'
+
+export function chooseInputs(tool:Tool,folder=tool.input==='folder'){
+  return choose(tool.extensions,tool.maxFiles!==1&&tool.input!=='folder',folder)
+}
+
+export function addFiles(current:FileInfo[],items:FileInfo[]){
+  const paths=new Map(current.map((f,i)=>[f.path,i]))
+  const next=current.slice()
+  let restored=false
+  for(const item of items){
+    const index=paths.get(item.path)
+    if(index!==undefined){
+      if(next[index].missing&&!item.missing){next[index]=item;restored=true}
+      continue
+    }
+    paths.set(item.path,next.length)
+    next.push(item)
+  }
+  if(next.length>5000)throw Error('单次最多选择 5000 项，请分批处理')
+  return !restored&&next.length===current.length?current:next
+}
 
 // Read a bounded prefix only after a specific file tool was selected. File
 // recommendation, the rest of the catalog and general utilities never read it.

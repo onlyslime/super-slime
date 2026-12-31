@@ -71,11 +71,24 @@ export type WorkerMessage =
   | {kind:'complete';result:Result}
   | {kind:'error';message:string}
 
-export function compatible(a:Tool,b:Tool) {
+// Some tools also have a free-text "format" (page numbering) or an
+// intermediate image format (images to PDF). Neither names the output file.
+export function outputExtension(tool:Tool,options:Options){
+  if(tool.output!=='files'||!tool.produces?.length)return
+  if(tool.produces.length===1)return tool.produces[0]
+  for(const field of tool.fields??[]){
+    if(field.type!=='select'||(field.key!=='format'&&field.key!=='target'))continue
+    const value=options[field.key]??field.default
+    if(typeof value==='string'&&tool.produces.includes(value)&&field.choices?.some(c=>c.value===value))return value
+  }
+}
+export function compatible(a:Tool,b:Tool,options?:Options) {
   if (['text','markdown'].includes(a.output)) return b.input==='text'
   if(a.output==='files'&&a.producesDirectories)return b.input==='paths'||b.input==='folder'
   if (a.output!=='files'||!['files','paths'].includes(b.input)) return false
-  return !a.produces?.length||!b.extensions?.length||a.produces.some(x=>b.extensions!.includes(x))
+  if(!a.produces?.length||!b.extensions?.length)return true
+  const selected=options&&outputExtension(a,options)
+  return selected?b.extensions.includes(selected):a.produces.some(x=>b.extensions!.includes(x))
 }
 export function active(t:Task) {return t.status==='running'||t.status==='queued'}
 export const initial:Settings={

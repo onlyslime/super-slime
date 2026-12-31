@@ -6,3 +6,12 @@
 .text-pager .pager-label{margin-right:auto}
 .text-pager .pager-edit{margin-left:auto;font-weight:600}
 .text-pager select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.draft-recovery{display:flex;align-items:center;gap:4px;border-radius:9px;margin:4px 0 10px;padding:1px 6px 1px 10px;background:var(--bg);color:var(--dim);font-size:12px}
+.draft-recovery span{flex:1;min-width:0}
+.draft-recovery button{min-height:34px;min-width:38px;padding:0 5px;white-space:nowrap}
+.draft-recovery button:last-child{color:var(--accent);font-weight:600}
+.draft-recovery button:hover{text-decoration:underline}
+.text-location{width:100%;min-height:38px;justify-content:space-between;flex-wrap:wrap;padding:6px 10px;margin:2px 0 8px;border-radius:9px;font-size:13px;color:var(--danger,var(--error));background:var(--danger-bg,var(--alert))}
+.text-location b{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(pointer:coarse){.text-location{min-height:44px}}
+@media(pointer:coarse){.draft-recovery button{min-width:44px;min-height:44px}}

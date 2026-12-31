@@ -59,6 +59,42 @@ export async function layouts(page,shot,kind){
       assert.equal(state.height,height)
       assert.ok(Math.abs(state.dpr-deviceScaleFactor)<.001)
       assert.deepEqual(state.failed,[],kind+' '+width+' 布局超界 '+JSON.stringify(state.failed))
+      if(kind==='home'&&width===730){
+        const q=page.getByLabel('全局搜索',{exact:true})
+        await q.focus()
+        const cards=page.locator('.matches .tool-card')
+        await cards.first().waitFor()
+        const last=await cards.last().getAttribute('data-tool')
+        assert.ok(await cards.nth(4).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+        await shot('shortcuts-'+width)
+        await q.press('ArrowUp')
+        await q.press('Enter')
+        await page.locator('.tool-header').waitFor()
+        await page.keyboard.press('Escape')
+        await page.waitForFunction(id=>{
+          const item=document.querySelector('.matches .tool-card.selected')
+          const area=document.querySelector('.matches')?.getBoundingClientRect()
+          const rect=item?.getBoundingClientRect()
+          return item?.dataset.tool===id&&rect.top>=area.top&&rect.bottom<=area.bottom
+        },last)
+        await q.press('Escape')
+        await cards.first().waitFor({state:'detached'})
+      }
+      if(kind==='json'&&width===730){
+        const run=page.locator('.work-input button.primary')
+        assert.ok(await run.evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'小窗口应能直接开始处理')
+        assert.ok(await page.locator('.work-input select').first().evaluate(el=>
+          el.getBoundingClientRect().bottom<=document.querySelector('.work-input>.actions').getBoundingClientRect().top
+        ),'小窗口中处理栏不应遮住 JSON 参数')
+        await run.click()
+        await page.waitForFunction(()=>{
+          const output=document.querySelector('.work-result .result-text')?.getBoundingClientRect()
+          return output&&output.top>0&&output.top<innerHeight-30
+        })
+        await shot('json-result-'+width)
+        await page.getByRole('button',{name:'返回输入',exact:true}).click()
+        assert.ok(await page.locator('.editor').evaluate(el=>el.getBoundingClientRect().top>=0))
+      }
     }
     console.log(kind+' passed '+sizes.length+' WebView2 layouts')
   }finally{

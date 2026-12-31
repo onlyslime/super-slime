@@ -191,6 +191,7 @@ async function handle(method:string,p:any) {
     case 'submit': return jobs.add(p as Job)
     case 'cancel': jobs.cancel(p.id);return true
     case 'retry': return jobs.retry(p.id)
+    case 'retryInput': return jobs.retryInput(p.id)
     case 'result': return jobs.getResult(p.id)??null
     case 'clear': jobs.clear();return jobs.list()
     case 'list': return jobs.list()
@@ -234,6 +235,10 @@ async function handle(method:string,p:any) {
       for(const file of p.files) {
         if(!isAbsolute(file)||file.startsWith('\\\\')) throw new Error('只支持本地文件和文件夹')
         const info=await stat(file).catch(()=>null)
+        if(!info&&p.includeMissing===true){
+          output.push({path:file,name:basename(file),extension:extname(file).slice(1).toLowerCase(),folder:false,size:0,missing:true})
+          continue
+        }
         if(!info) throw new Error('找不到 '+basename(file))
         output.push({path:file,name:basename(file),extension:extname(file).slice(1).toLowerCase(),folder:info.isDirectory(),size:info.size})
       }

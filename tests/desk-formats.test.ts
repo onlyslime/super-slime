@@ -19,6 +19,14 @@ async function run(id: string, text: string, options: Options = {}) {
 }
 const change = (text: string, from: string, to: string, separator = ',') => run('dev.convert', text, { from, to, separator })
 
+test('JSON 错误位置跳过引号内的标点，识别缺少值、连续逗号和文末截断',async()=>{
+  const quoted=JSON.stringify('私有文本 " , ] 和 \\')
+  await assert.rejects(run('dev.json','\uFEFF['+quoted+',[],\r\n  ]'),/^Error: JSON 第 2 行第 3 列附近有误$/)
+  await assert.rejects(run('dev.json','[1,\n2,,3]'),/第 2 行第 3 列/)
+  await assert.rejects(run('dev.json','{"a":\r\n  '),/第 2 行第 3 列/)
+  await assert.rejects(run('dev.json','{"a":}'),/第 1 行第 6 列/)
+})
+
 test('dev.json sorts recursively and preserves raw integer, exponent, fractional and signed-zero literals', async () => {
   const original = '\ufeff{"z":1.234567890123456789,"a":[{"b":-0,"a":9007199254740993},1e999,1.00]}'
   assert.equal(await run('dev.json', original, { sort: true, indent: '0' }),
